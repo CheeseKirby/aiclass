@@ -755,3 +755,360 @@ demo 截图或录屏
 完成后帮我更新 class/notes/learning-log.md。
 ```
 
+## 10. 新对话窗口启动提示词
+
+以后你在新的 Codex / ChatGPT 对话窗口继续学习时，可以直接复制这段：
+
+```text
+我在学习一个 AI Agent 课程项目。
+
+目录约定：
+1. class/ 放课程内容、路线图、学习日志、提示词。
+2. myclaude/ 放实践项目代码。
+
+请先阅读：
+1. class/docs/course-outline.md
+2. class/ROADMAP.md
+3. class/notes/learning-log.md
+4. myclaude/README.md
+
+然后判断我当前应该学习哪个阶段。
+
+我的基础比较差，但理解能力强。
+请按教学模式带我继续：
+1. 先解释本阶段专业名词。
+2. 再讲原理流程。
+3. 再给一个很小的实践任务。
+4. 如果需要写代码，只修改 myclaude/。
+5. 完成后更新 class/notes/learning-log.md。
+6. 不要一次加入多个阶段的功能。
+```
+
+如果你只想复习概念，可以用这段：
+
+```text
+请只按 class/docs/course-outline.md 的当前阶段给我讲概念。
+不要写代码。
+请用生活化例子解释，并问我 3 个检查理解的问题。
+```
+
+如果你要进入代码实践，可以用这段：
+
+```text
+请按 class/docs/course-outline.md 的当前阶段，在 myclaude/ 里实现最小实践任务。
+写代码前先解释为什么需要这一步。
+写完后告诉我怎么运行、怎么观察结果、下一步学什么。
+```
+
+## 11. 课程状态记录表
+
+以后可以在这里标记进度。
+
+状态说明：
+
+```text
+未开始：还没学。
+学习中：正在理解概念或写最小代码。
+已完成：能运行、能解释、已记录学习日志。
+需复盘：做过但讲不清楚，需要回头补。
+```
+
+| 阶段 | 名称 | 状态 | 主要产物 |
+| --- | --- | --- | --- |
+| 第 0 阶段 | 概念地图 | 未开始 | learning-log 中的概念解释 |
+| 第 1 阶段 | Python 和命令行补课 | 未开始 | myclaude/prototype/hello.py |
+| 第 2 阶段 | GPT API 最小聊天程序 | 学习中 | myclaude/prototype/main.py |
+| 第 3 阶段 | Tool Calling 概念 | 未开始 | 假工具调用 demo |
+| 第 4 阶段 | read_file 工具 | 未开始 | read_file(path) |
+| 第 5 阶段 | list_files 和 search_text | 未开始 | list_files() / search_text() |
+| 第 6 阶段 | 真实 Tool Calling 接入 | 未开始 | 工具 schema + tool call loop |
+| 第 7 阶段 | write_file 工具 | 未开始 | write_file(path, content) |
+| 第 8 阶段 | run_command 工具 | 未开始 | run_command(command) |
+| 第 9 阶段 | Agent Loop | 未开始 | 最小 coding agent loop |
+| 第 10 阶段 | 安全、权限和日志 | 未开始 | safety-notes + tool log |
+| 第 11 阶段 | RAG 入门 | 未开始 | 最小知识库 Agent |
+| 第 12 阶段 | 求职包装 | 未开始 | 简历描述 + 面试问答 |
+
+注意：
+
+```text
+第 2 阶段已经有 prototype/main.py 的初始版本。
+但如果你还不能解释 API、message、环境变量，就仍然算“学习中”。
+```
+
+## 12. 每节课固定模板
+
+每次正式学习一节课，都按这个模板推进。
+
+### 12.1 开场
+
+```text
+今天学哪一阶段？
+这个阶段解决什么问题？
+它和上一阶段有什么关系？
+```
+
+### 12.2 名词解释
+
+每个新名词都按这个格式讲：
+
+```text
+中文名：
+英文名：
+一句话解释：
+生活化类比：
+在本项目里的作用：
+常见误解：
+```
+
+示例：
+
+```text
+中文名：工具调用
+英文名：Tool Calling
+一句话解释：模型请求程序帮它执行某个工具。
+生活化类比：老师说“请你翻开书第 10 页”，真正翻书的是学生。
+在本项目里的作用：让 GPT 能请求 read_file、search_text 等工具。
+常见误解：不是 GPT 自己执行函数，而是程序执行函数。
+```
+
+### 12.3 原理流程
+
+每节课都要画出文字流程，例如：
+
+```text
+输入
+-> 处理
+-> 调用
+-> 返回
+-> 输出
+```
+
+如果是 Agent 相关阶段，必须写清楚：
+
+```text
+模型做什么
+程序做什么
+工具做什么
+用户需要确认什么
+```
+
+### 12.4 最小实践
+
+实践任务必须小：
+
+```text
+只改必要文件
+只做一个概念
+先能跑通，再谈优化
+```
+
+不要一节课同时做：
+
+```text
+tool calling + 写文件 + 跑命令 + RAG
+```
+
+### 12.5 运行观察
+
+每次都要写：
+
+```text
+运行什么命令
+期望看到什么输出
+如果报错，先看哪一行
+```
+
+### 12.6 学习日志
+
+每节课结束后更新：
+
+```text
+class/notes/learning-log.md
+```
+
+必须记录：
+
+```text
+今天学了什么
+我能用自己的话怎么解释
+改了什么文件
+运行了什么命令
+遇到了什么错误
+下一步是什么
+```
+
+## 13. 阶段完成标准
+
+不要只用“代码写完了”判断完成。每个阶段必须同时满足三件事：
+
+```text
+1. 能运行。
+2. 能解释。
+3. 能记录。
+```
+
+具体标准：
+
+```text
+能运行：最小代码或文档产物存在，并能按说明执行或阅读。
+能解释：你能用自己的话讲清楚这一阶段的 3 个核心问题。
+能记录：class/notes/learning-log.md 已更新。
+```
+
+如果代码能跑，但你讲不清楚，就不算真正完成。
+
+如果概念懂了，但没有留下文档或日志，也不算完整完成。
+
+## 14. 文件地图
+
+以后找资料时按这个顺序。
+
+### 14.1 课程资料
+
+```text
+class/README.md
+```
+
+用途：
+
+```text
+课程入口，说明 class 和 myclaude 的关系。
+```
+
+```text
+class/docs/course-outline.md
+```
+
+用途：
+
+```text
+课程总大纲。新对话窗口优先读它。
+```
+
+```text
+class/ROADMAP.md
+```
+
+用途：
+
+```text
+判断当前阶段和下一步任务。
+```
+
+```text
+class/docs/planning-phase.md
+```
+
+用途：
+
+```text
+开始写代码前，理解项目边界和核心概念。
+```
+
+```text
+class/docs/course-plan.md
+```
+
+用途：
+
+```text
+更完整的求职课程计划。
+```
+
+```text
+class/prompts/codex-prompts.md
+```
+
+用途：
+
+```text
+学习如何指挥 Codex/GPT。
+```
+
+```text
+class/notes/learning-log.md
+```
+
+用途：
+
+```text
+记录每次学习过程。以后可以转成复盘文章和面试材料。
+```
+
+### 14.2 实践项目
+
+```text
+myclaude/README.md
+```
+
+用途：
+
+```text
+实践项目入口，说明如何安装依赖和运行当前程序。
+```
+
+```text
+myclaude/requirements.txt
+```
+
+用途：
+
+```text
+记录 Python 依赖。
+```
+
+```text
+myclaude/prototype/main.py
+```
+
+用途：
+
+```text
+当前 mini code agent 原型入口。
+```
+
+## 15. 学习过程中的红线
+
+为了防止项目变乱，后续学习遵守这些红线：
+
+```text
+不要把课程文档写到 myclaude/。
+不要把实践代码写到 class/。
+不要把 API key 写进代码。
+不要把 .env 提交到 GitHub。
+不要跳过学习日志。
+不要一次做多个阶段。
+不要还没理解 tool calling 就上复杂框架。
+```
+
+如果 Codex 开始做太多，可以立刻打断：
+
+```text
+停一下。请回到当前阶段，只做最小任务。
+先解释概念，不要继续扩展功能。
+```
+
+## 16. 课程完成后的能力证明
+
+完成整套课程后，应当能整理出：
+
+```text
+1. GitHub 仓库：CheeseKirby/aiclass
+2. 课程文档：class/docs/
+3. 学习日志：class/notes/learning-log.md
+4. 实践项目：myclaude/
+5. 安全设计说明：class/docs/safety-notes.md
+6. 面试问答：class/docs/interview-qa.md
+7. 简历项目描述：class/docs/resume-project.md
+8. 演示材料：截图、录屏或 README 动图
+```
+
+最终你要能对面试官说清：
+
+```text
+我不是只调用了一个现成框架。
+我从 GPT API 开始，逐步实现了 tool calling、文件工具、命令工具和 agent loop。
+我也考虑了路径限制、命令白名单、timeout、人工确认和日志。
+```
+
