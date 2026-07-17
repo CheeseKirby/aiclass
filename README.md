@@ -1,88 +1,68 @@
-# AI Agent 学习工作区
+# Mini Agent 学习项目
 
-这个工作区分成两个主要目录：
+这是一个从零学习并实现 AI Coding Agent 的工作区，包含课程资料和可运行的 Python 实践项目。
 
-```text
-class/     学习课程内容
-myclaude/  学习实践项目
-```
-
-## 当前状态（2026-07-17）
-
-第一季第 0–8 阶段已经完成。当前实践项目已具备文件工具、受限命令、真实 agent loop、结构化日志、错误恢复、有限重试和上下文压缩，并有 37 项自动测试。
-
-现在的主入口是：
+## 当前状态
 
 ```text
-class/docs/project-retrospective.md   八阶段总复盘
-class/docs/next-learning-plan.md      面向求职的下一阶段路线
-myclaude/README.md                    实践运行手册
+第一季第 0–8 阶段：已完成
+当前版本：Mini Code Agent v1
+测试基线：37 项自动测试通过
+当前阶段：第 9 阶段准备——模块化与工程基线
+当前里程碑：冻结 v1 行为、建立回归清单、设计模块边界
 ```
 
-下一阶段从“模块化与工程基线”开始，随后进入 Agent eval、RAG、MCP、生产化和模型算法基础。
-
-## class：课程内容
-
-`class/` 用来放学习路线、课程文档、提示词、学习日志和求职材料。
-
-优先阅读：
+## 目录
 
 ```text
-class/docs/project-retrospective.md
-class/docs/next-learning-plan.md
-class/notes/learning-log.md（最后一条）
+class/      当前学习路线、课程文档、学习日志和历史归档
+myclaude/   Mini Code Agent 实践代码、示例和测试
 ```
 
-## myclaude：实践项目
+## 从哪里开始
 
-`myclaude/` 用来放真正动手写的 mini Claude / mini Codex 原型代码。
+### 继续学习
 
-当前实践入口：
-
-```text
-myclaude/README.md
-myclaude/prototype/main.py
-myclaude/tests/
-```
-
-## 推荐使用方式
-
-学习时先看 `class/`：
-
-```text
-先理解概念和本阶段目标
-再到 myclaude/ 里实现和运行
-用测试或 eval 观察结果
-最后更新 class/notes/learning-log.md
-```
-
-以后说“继续”时，Codex 应该先看：
+依次阅读：
 
 ```text
 class/ROADMAP.md
-class/docs/project-retrospective.md
-class/docs/next-learning-plan.md
+class/docs/learning-plan.md
 class/notes/learning-log.md
 ```
 
-然后只在需要实践代码时进入：
+### 了解已完成项目
 
 ```text
-myclaude/
+class/docs/project-retrospective.md
+myclaude/README.md
 ```
 
-## GitHub 同步
+### 查看全部文档
 
-这个工作区后续同步到：
+```text
+class/docs/README.md
+```
+
+## 快速验证
+
+在 `myclaude/` 目录运行：
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m py_compile prototype\main.py
+```
+
+## 工作约定
+
+- 课程、路线和学习日志放在 `class/`。
+- 实践代码、测试和示例放在 `myclaude/`。
+- 历史资料放在 `class/docs/archive/` 和 `class/notes/archive/`。
+- 不提交 `.env`、API key、日志、缓存和备份文件。
+
+## GitHub
 
 ```text
 https://github.com/CheeseKirby/miniagent
 ```
-
-同步前先检查：
-
-```powershell
-git status
-```
-
-注意不要提交 `.env`、API key、缓存文件和无关大文件。

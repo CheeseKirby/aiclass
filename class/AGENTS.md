@@ -88,12 +88,13 @@ notes/learning-log.md
 当用户说“继续”或“带我做下一步”时：
 
 1. 先查看 `ROADMAP.md`。
-2. 再查看 `docs/planning-phase.md` 和 `notes/learning-log.md`。
-3. 判断当前应该做哪个阶段。
-4. 先解释本阶段概念。
-5. 再给一个很小的实现任务。
-6. 如果要写代码，到 `../myclaude/` 中修改。
-7. 最后让用户运行并观察。
+2. 再查看 `docs/learning-plan.md` 和 `notes/learning-log.md`。
+3. 需要复习基础原理时再查看 `docs/planning-phase.md`。
+4. 判断当前应该做哪个阶段。
+5. 先解释本阶段概念。
+6. 再给一个很小的实现任务。
+7. 如果要写代码，到 `../myclaude/` 中修改。
+8. 最后让用户运行并观察。
 
 当用户问“我该怎么让 Codex 做某事”时：
 

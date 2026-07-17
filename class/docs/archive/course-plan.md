@@ -1,7 +1,7 @@
 # AI Agent 求职课程计划
 
 > 状态说明（2026-07-17）：本文是早期完整课程设计档案，其中阶段编号与后来实际执行的 0–8 阶段路线不同。
-> 当前进度和后续安排请以 `project-retrospective.md`、`next-learning-plan.md`、`../ROADMAP.md` 和学习日志为准。
+> 当前进度请查看 `../../ROADMAP.md`、`../learning-plan.md` 和 `../../notes/learning-log.md`；本文仅作历史归档。
 
 这份文档用于长期规划本项目的学习路线。目标不是快速堆功能，而是帮助学习者从基础较弱的状态，逐步做出可以展示、可以讲清楚、可以写进简历的 AI Agent 项目。
 

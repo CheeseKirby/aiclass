@@ -12,7 +12,7 @@
 
 | 项目 | 当前状态 |
 |---|---|
-| 主要实现 | `../myclaude/prototype/main.py` |
+| 主要实现 | `myclaude/prototype/main.py` |
 | 代码规模 | 约 1600 行单文件教学原型 |
 | 自动测试 | 37 项测试通过 |
 | 工具 | `list_files`、`read_file`、`search_text`、`write_file`、`replace_text`、`run_command` |
@@ -34,7 +34,7 @@ python prototype\main.py --config-status
 
 | 阶段 | 学到的核心概念 | 项目证据 |
 |---|---|---|
-| 第 0 阶段 | GPT 是决策大脑，工具是手和眼睛 | `docs/planning-phase.md` 与学习日志中的概念复述 |
+| 第 0 阶段 | GPT 是决策大脑，工具是手和眼睛 | `class/docs/planning-phase.md` 与学习日志中的概念复述 |
 | 第 1 阶段 | Python、命令行、API 调用 | `prototype/hello.py`、`prototype/main.py` CLI |
 | 第 2 阶段 | 文件读取和路径边界 | `read_file`、敏感文件和大文件限制 |
 | 第 3 阶段 | 项目检索和上下文选择 | `list_files`、`search_text`、忽略目录规则 |
@@ -86,7 +86,7 @@ flowchart TD
 
 ### 5.4 已经形成测试驱动的学习证据
 
-`../myclaude/tests/` 覆盖局部替换、日志脱敏、错误恢复、有限重试和上下文压缩。测试不是装饰，而是用来保护安全边界和回归行为。
+`myclaude/tests/` 覆盖局部替换、日志脱敏、错误恢复、有限重试和上下文压缩。测试不是装饰，而是用来保护安全边界和回归行为。
 
 ## 6. 当前最明显的短板
 
@@ -105,16 +105,22 @@ flowchart TD
 课程和实践继续严格分开：
 
 ```text
-class/                       课程、复盘、路线和学习日志
+class/                       当前课程入口
+  ROADMAP.md
+  docs/README.md
+  docs/learning-plan.md
   docs/project-retrospective.md
-  docs/next-learning-plan.md
+  notes/learning-log.md
+class/docs/archive/          第一季和早期课程归档
+class/notes/archive/         完整历史学习日志
 myclaude/                    可运行实践项目
+  README.md
   prototype/main.py
   prototype/examples/
   tests/
 ```
 
-旧的 `course-outline.md` 和 `course-plan.md` 保留为早期课程设计档案；从现在开始，实际进度以本复盘、`next-learning-plan.md` 和 `notes/learning-log.md` 为准。
+早期课程方案和第一季完整资料已经移入 `class/docs/archive/` 与 `class/notes/archive/`。当前进度以 `class/ROADMAP.md`、`class/docs/learning-plan.md` 和 `class/notes/learning-log.md` 为准。
 
 ## 8. 项目结论
 

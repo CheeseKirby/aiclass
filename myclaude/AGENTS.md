@@ -47,8 +47,9 @@
 当用户说“继续”或“带我做下一步”时：
 
 1. 先查看 `../class/ROADMAP.md`。
-2. 再查看 `../class/docs/planning-phase.md`。
-3. 确认当前阶段。
-4. 如果需要代码实现，再修改本目录。
-5. 完成后更新 `../class/notes/learning-log.md`。
+2. 再查看 `../class/docs/learning-plan.md` 和 `../class/notes/learning-log.md`。
+3. 需要复习基础原理时再查看 `../class/docs/planning-phase.md`。
+4. 确认当前阶段。
+5. 如果需要代码实现，再修改本目录。
+6. 完成后更新 `../class/notes/learning-log.md`。
 

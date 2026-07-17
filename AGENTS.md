@@ -28,6 +28,7 @@ prompts/
 README.md
 AGENTS.md
 requirements.txt
+tests/
 prototype/
 ```
 
@@ -36,10 +37,11 @@ prototype/
 当用户说“继续”或“带我做下一步”时：
 
 1. 先查看 `class/ROADMAP.md`。
-2. 再查看 `class/docs/planning-phase.md` 和 `class/notes/learning-log.md`。
-3. 先解释本阶段概念。
-4. 如果需要写代码，只在 `myclaude/` 里修改实践项目。
-5. 完成后更新 `class/notes/learning-log.md`。
+2. 再查看 `class/docs/learning-plan.md` 和 `class/notes/learning-log.md`。
+3. 需要复习基础原理时再查看 `class/docs/planning-phase.md`。
+4. 先解释本阶段概念。
+5. 如果需要写代码，只在 `myclaude/` 里修改实践项目。
+6. 完成后更新 `class/notes/learning-log.md`。
 
 不要把课程文档写到 `myclaude/`。
 

@@ -4,18 +4,6 @@
 >
 > 目标：把当前“教学型 Mini Code Agent”升级成能够用于大模型应用算法 / Agent 算法岗位求职的作品，同时补齐模型算法基础。
 
-## 0. 当前学习状态
-
-```text
-第一季（第 0–8 阶段）：已完成
-当前版本：Mini Code Agent v1 教学原型
-当前测试基线：37 项自动测试通过
-当前主线：准备进入第 9 阶段“模块化与工程基线”
-当前里程碑：冻结 v1 行为、建立回归清单、设计模块边界
-```
-
-本路线按照能力完成度推进，不设置固定周数或截止日期。判断是否进入下一阶段，只看当前阶段的概念、实践、测试、评测和文档是否达到完成标准。
-
 ## 1. 先区分三类“大模型算法岗位”
 
 ### A. 大模型应用算法 / Agent 算法
@@ -370,10 +358,10 @@ LoRA、SFT、数据格式、DPO、reward/grader、RLHF/RLAIF、PPO/GRPO 基本�
 下一次说“继续”时，按下面顺序：
 
 ```text
-1. 阅读 docs/project-retrospective.md
-2. 阅读本文件第 9 阶段
-3. 查看 notes/learning-log.md 最后一条
-4. 进入 ../myclaude/ 做模块化前的回归基线
+1. 阅读 class/ROADMAP.md
+2. 阅读 class/docs/learning-plan.md 的当前阶段
+3. 查看 class/notes/learning-log.md
+4. 进入 myclaude/ 做当前里程碑
 5. 完成后更新学习日志
 ```
 

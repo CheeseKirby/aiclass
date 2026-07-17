@@ -1,7 +1,7 @@
 # AI Agent 学习课程大纲
 
 > 状态说明（2026-07-17）：本文是早期完整课程设计档案，其中阶段编号与后来实际执行的 0–8 阶段路线不同。
-> 当前进度和后续安排请以 `project-retrospective.md`、`next-learning-plan.md`、`../ROADMAP.md` 和学习日志为准。
+> 当前进度请查看 `../../ROADMAP.md`、`../learning-plan.md` 和 `../../notes/learning-log.md`；本文仅作历史归档。
 
 这份大纲是课程入口。它回答三个问题：
 
