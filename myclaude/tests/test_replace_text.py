@@ -64,6 +64,41 @@ class ReplaceTextTests(unittest.TestCase):
         self.assertIn("old_text 不能为空", result)
         self.assertEqual(file_path.read_text(encoding="utf-8"), "原始内容\n")
 
+    def test_rejects_when_old_and_new_text_are_the_same(self):
+        file_path = self.write_project_file("demo.txt", "保持不变\n")
+
+        result = main.replace_text("demo.txt", "保持不变", "保持不变")
+
+        self.assertIn("old_text 和 new_text 相同", result)
+        self.assertEqual(file_path.read_text(encoding="utf-8"), "保持不变\n")
+
+    def test_rejects_missing_file_and_directory(self):
+        directory = self.project_root / "folder"
+        directory.mkdir()
+
+        missing_result = main.replace_text("missing.txt", "old", "new")
+        directory_result = main.replace_text("folder", "old", "new")
+
+        self.assertIn("文件不存在", missing_result)
+        self.assertIn("这不是文件", directory_result)
+
+    def test_rejects_file_larger_than_limit(self):
+        file_path = self.write_project_file("large.txt", "a" * (main.MAX_FILE_BYTES + 1))
+
+        result = main.replace_text("large.txt", "a", "b")
+
+        self.assertIn("文件太大", result)
+        self.assertEqual(file_path.stat().st_size, main.MAX_FILE_BYTES + 1)
+
+    def test_rejects_result_larger_than_limit(self):
+        file_path = self.write_project_file("demo.txt", "old")
+
+        result = main.replace_text("demo.txt", "old", "新" * main.MAX_FILE_BYTES)
+
+        self.assertIn("修改后的文件太大", result)
+        self.assertEqual(file_path.read_text(encoding="utf-8"), "old")
+        self.assertFalse(file_path.with_suffix(".txt.bak").exists())
+
     def test_rejects_sensitive_file(self):
         file_path = self.write_project_file(".env", "SECRET=old\n")
 

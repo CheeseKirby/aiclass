@@ -1,5 +1,8 @@
 # AI Agent 求职课程计划
 
+> 状态说明（2026-07-17）：本文是早期完整课程设计档案，其中阶段编号与后来实际执行的 0–8 阶段路线不同。
+> 当前进度和后续安排请以 `project-retrospective.md`、`next-learning-plan.md`、`../ROADMAP.md` 和学习日志为准。
+
 这份文档用于长期规划本项目的学习路线。目标不是快速堆功能，而是帮助学习者从基础较弱的状态，逐步做出可以展示、可以讲清楚、可以写进简历的 AI Agent 项目。
 
 参考资料：
@@ -804,7 +807,7 @@ MCP、Tool Calling、Skills 大概是什么关系？
 以后这个课程项目要同步到：
 
 ```text
-https://github.com/CheeseKirby/aiclass
+https://github.com/CheeseKirby/miniagent
 ```
 
 同步原则：
@@ -829,7 +832,7 @@ notes: update learning log for tool calling
 
 ```powershell
 git init
-git remote add origin https://github.com/CheeseKirby/aiclass.git
+git remote add origin https://github.com/CheeseKirby/miniagent.git
 git status
 ```
 

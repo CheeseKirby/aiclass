@@ -1,5 +1,8 @@
 # AI Agent 学习课程大纲
 
+> 状态说明（2026-07-17）：本文是早期完整课程设计档案，其中阶段编号与后来实际执行的 0–8 阶段路线不同。
+> 当前进度和后续安排请以 `project-retrospective.md`、`next-learning-plan.md`、`../ROADMAP.md` 和学习日志为准。
+
 这份大纲是课程入口。它回答三个问题：
 
 ```text
@@ -1094,7 +1097,7 @@ myclaude/prototype/main.py
 完成整套课程后，应当能整理出：
 
 ```text
-1. GitHub 仓库：CheeseKirby/aiclass
+1. GitHub 仓库：CheeseKirby/miniagent
 2. 课程文档：class/docs/
 3. 学习日志：class/notes/learning-log.md
 4. 实践项目：myclaude/
@@ -1111,4 +1114,3 @@ myclaude/prototype/main.py
 我从 GPT API 开始，逐步实现了 tool calling、文件工具、命令工具和 agent loop。
 我也考虑了路径限制、命令白名单、timeout、人工确认和日志。
 ```
-

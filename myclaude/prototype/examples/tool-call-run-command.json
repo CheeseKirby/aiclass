@@ -1,0 +1,6 @@
+{
+  "name": "run_command",
+  "arguments": {
+    "command": "python --version"
+  }
+}

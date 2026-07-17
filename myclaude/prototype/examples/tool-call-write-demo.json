@@ -1,0 +1,7 @@
+{
+  "name": "write_file",
+  "arguments": {
+    "path": "prototype/examples/write-file-demo.txt",
+    "content": "这是 write_file 工具写入的示例文本。\n"
+  }
+}

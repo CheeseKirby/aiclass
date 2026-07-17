@@ -106,7 +106,7 @@ notes/learning-log.md
 这个工作区后续需要同步到：
 
 ```text
-https://github.com/CheeseKirby/aiclass
+https://github.com/CheeseKirby/miniagent
 ```
 
 同步时应包含：

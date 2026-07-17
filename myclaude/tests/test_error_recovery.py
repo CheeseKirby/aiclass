@@ -1,6 +1,9 @@
 import json
+import io
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -51,6 +54,8 @@ class ErrorRecoveryTests(unittest.TestCase):
     def test_classifies_success_as_ok(self):
         self.assertEqual(main.classify_failure("读取成功"), "ok")
         self.assertEqual(main.classify_failure("exit code：0\nstdout：\nok"), "ok")
+        self.assertEqual(main.classify_failure("文档示例：HTTP 503 Service Unavailable"), "ok")
+        self.assertEqual(main.classify_failure("README 中解释了 blocked 的含义"), "ok")
 
     def test_classifies_temporary_api_failures_as_retry(self):
         for result in [
@@ -115,6 +120,18 @@ class ErrorRecoveryTests(unittest.TestCase):
         records = self.read_log_records()
         self.assertEqual(records[-1]["event"], "agent_error")
         self.assertEqual(records[-1]["recovery"], "retry")
+
+    def test_classify_failure_cli(self):
+        output = io.StringIO()
+        argv = ["main.py", "--classify-failure", "错误：文件太大"]
+
+        with patch.object(main, "load_project_env"):
+            with patch.object(main, "load_openai_client", side_effect=AssertionError("缺少命令行入口")):
+                with patch.object(sys, "argv", argv):
+                    with redirect_stdout(output):
+                        main.main()
+
+        self.assertEqual(output.getvalue().strip(), "replan")
 
 
 if __name__ == "__main__":

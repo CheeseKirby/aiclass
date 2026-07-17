@@ -18,6 +18,14 @@ class FakeCompletions:
         return self.responses.pop(0)
 
 
+class FailingCompletions:
+    def __init__(self, error):
+        self.error = error
+
+    def create(self, **_kwargs):
+        raise self.error
+
+
 def make_response(content, tool_calls=None):
     message = SimpleNamespace(content=content, tool_calls=tool_calls or [])
     return SimpleNamespace(choices=[SimpleNamespace(message=message)])
@@ -80,6 +88,11 @@ class AgentLoggingTests(unittest.TestCase):
 
         self.assertIn("写入日志失败", error)
 
+    def test_tool_result_status_handles_errors_and_exit_codes(self):
+        self.assertEqual(main.tool_result_status("错误：被拒绝"), "error")
+        self.assertEqual(main.tool_result_status("exit code：0\nstdout：\nok"), "ok")
+        self.assertEqual(main.tool_result_status("exit code：2\nstderr：\nfailed"), "error")
+
     def test_trace_writes_safe_lifecycle_events(self):
         secret_task = "请读取文件，任务里包含 private-task-secret"
         secret_file_content = "private-file-secret"
@@ -122,6 +135,41 @@ class AgentLoggingTests(unittest.TestCase):
         self.assertEqual(records[2]["arguments"], {"path": "README.md"})
         self.assertEqual(records[3]["status"], "ok")
         self.assertEqual(records[3]["result_chars"], len(secret_file_content))
+
+    def test_trace_logs_max_steps_finish(self):
+        (self.project_root / "README.md").write_text("demo", encoding="utf-8")
+        tool_call = make_tool_call("call-1", "read_file", {"path": "README.md"})
+        client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=FakeCompletions([make_response("继续读取", [tool_call])])
+            )
+        )
+
+        trace = json.loads(main.ask_gpt_with_tools_trace(client, "test-model", "读取", max_steps=1))
+        records = self.read_log_records()
+
+        self.assertIn("达到最大工具调用轮数", trace["final_answer"])
+        self.assertEqual(records[-1]["event"], "agent_finished")
+        self.assertEqual(records[-1]["status"], "max_steps")
+
+    def test_trace_logs_sanitized_agent_error_and_reraises(self):
+        api_key = "private-api-key"
+        client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=FailingCompletions(RuntimeError(f"request failed: {api_key}"))
+            )
+        )
+
+        with patch.dict(os.environ, {"OPENAI_API_KEY": api_key}):
+            with self.assertRaises(RuntimeError):
+                main.ask_gpt_with_tools_trace(client, "test-model", "任务")
+
+        records = self.read_log_records()
+        log_text = json.dumps(records, ensure_ascii=False)
+        self.assertEqual(records[-1]["event"], "agent_error")
+        self.assertEqual(records[-1]["error_type"], "RuntimeError")
+        self.assertIn("[hidden api key]", records[-1]["error_message"])
+        self.assertNotIn(api_key, log_text)
 
 
 if __name__ == "__main__":

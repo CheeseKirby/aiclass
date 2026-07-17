@@ -1,0 +1,8 @@
+{
+  "name": "replace_text",
+  "arguments": {
+    "path": "prototype/examples/replace-text-demo.txt",
+    "old_text": "等待局部修改",
+    "new_text": "局部修改完成"
+  }
+}
