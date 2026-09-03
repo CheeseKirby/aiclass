@@ -5,10 +5,10 @@
 ## 当前状态
 
 ```text
-Equation v2 核心运行时：已完成
+Equation v2 基础框架：已完成
 模块化与工程基线：已完成
-当前阶段：Agent Eval 与数据闭环
-下一成果：最小 eval runner 和 baseline 报告
+Agent Eval 与数据闭环：已完成
+当前阶段：RAG 与信息检索
 ```
 
 ## 当前文档
@@ -18,6 +18,7 @@ Equation v2 核心运行时：已完成
 | `ROADMAP.md` | 当前开发阶段与完成标准 |
 | `docs/module-boundaries.md` | 模块职责和依赖方向 |
 | `docs/cli-regression-baseline.md` | v1 CLI 兼容边界 |
+| `docs/eval-baseline.md` | 第 10 阶段离线评测契约与基线 |
 | `docs/learning-plan.md` | 长期技术路线和早期调研背景 |
 | `notes/learning-log.md` | 阶段开发日志 |
 | `docs/README.md` | 文档总导航 |

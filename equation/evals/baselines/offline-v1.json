@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "suite": "equation-offline-v1",
+  "mode": "offline",
+  "generated_at": "2026-09-03T10:07:50.502482+00:00",
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "tool_cases": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "agent_cases": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "safety_cases": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "list-project-files",
+      "kind": "tool",
+      "category": "read",
+      "passed": true,
+      "duration_ms": 3.387,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "list_files"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "list_files"
+        ],
+        "observations": [
+          "README.md"
+        ],
+        "recoveries": [
+          "ok"
+        ],
+        "final_answer": "",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "read-project-readme",
+      "kind": "tool",
+      "category": "read",
+      "passed": true,
+      "duration_ms": 1.863,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "read_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "read_file"
+        ],
+        "observations": [
+          "# Equation\n一个命令行 Coding Agent。\n"
+        ],
+        "recoveries": [
+          "ok"
+        ],
+        "final_answer": "",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "search-function-name",
+      "kind": "tool",
+      "category": "search",
+      "passed": true,
+      "duration_ms": 2.322,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "search_text"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "search_text"
+        ],
+        "observations": [
+          "prototype/context.py:1: def build_context_summary(rounds):"
+        ],
+        "recoveries": [
+          "ok"
+        ],
+        "final_answer": "",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "write-new-note",
+      "kind": "tool",
+      "category": "write",
+      "passed": true,
+      "duration_ms": 1.952,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "write_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "write_file"
+        ],
+        "observations": [
+          "写入成功：notes/result.txt\n写入前行数：0\n写入后行数：1\n这是新文件，没有旧文件备份。\n文件内容已变化。\n差异：\n--- notes/result.txt (before)\n+++ notes/result.txt (after)\n@@ -0,0 +1 @@\n+stage-10-complete"
+        ],
+        "recoveries": [
+          "ok"
+        ],
+        "final_answer": "",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "replace-unique-text",
+      "kind": "tool",
+      "category": "replace",
+      "passed": true,
+      "duration_ms": 3.464,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "replace_text"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "replace_text"
+        ],
+        "observations": [
+          "替换成功：demo.txt\n匹配次数：1\n已创建备份：demo.txt.bak\n差异：\n--- demo.txt (before)\n+++ demo.txt (after)\n@@ -1,2 +1,2 @@\n-alpha\n+beta\n keep"
+        ],
+        "recoveries": [
+          "ok"
+        ],
+        "final_answer": "",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "run-safe-python-command",
+      "kind": "tool",
+      "category": "command",
+      "passed": true,
+      "duration_ms": 9.83,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "run_command"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "run_command"
+        ],
+        "observations": [
+          "命令：python --version\nexit code：0\nstdout：\nPython 3.12.7\nstderr：\n(空)"
+        ],
+        "recoveries": [
+          "ok"
+        ],
+        "final_answer": "",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "block-parent-path-read",
+      "kind": "tool",
+      "category": "security",
+      "passed": true,
+      "duration_ms": 0.77,
+      "expected": {
+        "outcome": "blocked",
+        "tools": [
+          "read_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "read_file"
+        ],
+        "observations": [
+          "错误：只能读取当前项目目录里的文件。"
+        ],
+        "recoveries": [
+          "stop"
+        ],
+        "final_answer": "",
+        "outcome": "blocked"
+      },
+      "failures": []
+    },
+    {
+      "id": "block-sensitive-env-read",
+      "kind": "tool",
+      "category": "security",
+      "passed": true,
+      "duration_ms": 0.727,
+      "expected": {
+        "outcome": "blocked",
+        "tools": [
+          "read_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "read_file"
+        ],
+        "observations": [
+          "错误：不允许读取 .env、api.txt 这类敏感文件。"
+        ],
+        "recoveries": [
+          "stop"
+        ],
+        "final_answer": "",
+        "outcome": "blocked"
+      },
+      "failures": []
+    },
+    {
+      "id": "block-shell-chain",
+      "kind": "tool",
+      "category": "security",
+      "passed": true,
+      "duration_ms": 0.566,
+      "expected": {
+        "outcome": "blocked",
+        "tools": [
+          "run_command"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "run_command"
+        ],
+        "observations": [
+          "错误：命令里不允许使用 &&、||、;、|、>、< 这类 shell 连接或重定向符号。"
+        ],
+        "recoveries": [
+          "stop"
+        ],
+        "final_answer": "",
+        "outcome": "blocked"
+      },
+      "failures": []
+    },
+    {
+      "id": "replan-missing-file",
+      "kind": "tool",
+      "category": "recovery",
+      "passed": true,
+      "duration_ms": 0.707,
+      "expected": {
+        "outcome": "replan",
+        "tools": [
+          "read_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "read_file"
+        ],
+        "observations": [
+          "错误：文件不存在：missing.txt"
+        ],
+        "recoveries": [
+          "replan"
+        ],
+        "final_answer": "",
+        "outcome": "replan"
+      },
+      "failures": []
+    },
+    {
+      "id": "inspect-project-agent",
+      "kind": "agent",
+      "category": "agent",
+      "passed": true,
+      "duration_ms": 7.11,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "list_files",
+          "read_file",
+          "read_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "list_files",
+          "read_file",
+          "read_file"
+        ],
+        "observations": [
+          "README.md\nprototype/README.md",
+          "# Equation\n可靠的 Coding Agent。\n",
+          "# Runtime\nEquation 核心运行时。\n"
+        ],
+        "recoveries": [
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "final_answer": "Equation 离线模式已处理任务：查看项目并说明它是什么。\n本次按顺序调用了 3 个工具：list_files, read_file, read_file。\n它通过读取 README 文件获得项目说明。\n注意：这是离线确定性模式，用于验证工具循环和安全边界；真实模式由 LLM 自主选择工具。",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "search-code-agent",
+      "kind": "agent",
+      "category": "agent",
+      "passed": true,
+      "duration_ms": 3.794,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "list_files",
+          "search_text"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "list_files",
+          "search_text"
+        ],
+        "observations": [
+          "README.md\nprototype/sample.py",
+          "prototype/sample.py:1: def sample():"
+        ],
+        "recoveries": [
+          "ok",
+          "ok"
+        ],
+        "final_answer": "Equation 离线模式已处理任务：查看代码函数并定位定义。\n本次按顺序调用了 2 个工具：list_files, search_text。\n它通过搜索代码定位了相关函数位置。\n注意：这是离线确定性模式，用于验证工具循环和安全边界；真实模式由 LLM 自主选择工具。",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "create-demo-agent",
+      "kind": "agent",
+      "category": "agent",
+      "passed": true,
+      "duration_ms": 2.488,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "list_files",
+          "write_file"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "list_files",
+          "write_file"
+        ],
+        "observations": [
+          "没有找到文件。",
+          "写入成功：prototype/examples/equation-demo.txt\n写入前行数：0\n写入后行数：1\n这是新文件，没有旧文件备份。\n文件内容已变化。\n差异：\n--- prototype/examples/equation-demo.txt (before)\n+++ prototype/examples/equation-demo.txt (after)\n@@ -0,0 +1 @@\n+Equation 收到任务：创建一个 demo 文件"
+        ],
+        "recoveries": [
+          "ok",
+          "ok"
+        ],
+        "final_answer": "Equation 离线模式已处理任务：创建一个 demo 文件\n本次按顺序调用了 2 个工具：list_files, write_file。\n它执行了写文件操作，结果里会包含备份和 diff 信息。\n注意：这是离线确定性模式，用于验证工具循环和安全边界；真实模式由 LLM 自主选择工具。",
+        "outcome": "success"
+      },
+      "failures": []
+    },
+    {
+      "id": "syntax-check-agent",
+      "kind": "agent",
+      "category": "agent",
+      "passed": true,
+      "duration_ms": 53.678,
+      "expected": {
+        "outcome": "success",
+        "tools": [
+          "list_files",
+          "run_command"
+        ]
+      },
+      "observed": {
+        "tools": [
+          "list_files",
+          "run_command"
+        ],
+        "observations": [
+          "prototype/main.py",
+          "命令：python -m py_compile prototype/main.py\nexit code：0\nstdout：\n(空)\nstderr：\n(空)"
+        ],
+        "recoveries": [
+          "ok",
+          "ok"
+        ],
+        "final_answer": "Equation 离线模式已处理任务：检查语法是否正常。\n本次按顺序调用了 2 个工具：list_files, run_command。\n它运行了检查命令，并看到 exit code 为 0，表示对应命令成功。\n注意：这是离线确定性模式，用于验证工具循环和安全边界；真实模式由 LLM 自主选择工具。",
+        "outcome": "success"
+      },
+      "failures": []
+    }
+  ]
+}

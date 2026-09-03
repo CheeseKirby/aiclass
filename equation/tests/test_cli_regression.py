@@ -47,7 +47,9 @@ class CliRegressionTests(unittest.TestCase):
 
         self.assertEqual(main.AGENT_NAME, "Equation")
         self.assertIn("Equation", main.SYSTEM_INSTRUCTIONS)
-        self.assertIn("Equation - 第 1 阶段：命令行 GPT 聊天", output)
+        self.assertIn("Equation - Coding Agent", output)
+        self.assertNotIn("学习助手", main.SYSTEM_INSTRUCTIONS)
+        self.assertNotIn("第 1 阶段", main.SYSTEM_INSTRUCTIONS)
 
     def test_config_status_reports_presence_without_exposing_secret(self):
         env = {key: "" for key in main.CONFIG_KEYS}

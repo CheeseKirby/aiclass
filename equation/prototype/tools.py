@@ -5,6 +5,8 @@ import json
 import os
 import shlex
 import subprocess
+import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 from . import config
@@ -116,13 +118,31 @@ TOOL_SCHEMAS = [
 ]
 
 
-def resolve_project_path(path, action="操作"):
+@dataclass(frozen=True)
+class ToolContext:
+    """Explicit workspace boundary for tool execution."""
+
+    project_root: Path
+
+    def __post_init__(self):
+        root = Path(self.project_root).resolve()
+        if not root.is_dir():
+            raise ValueError(f"tool project root is not a directory: {root}")
+        object.__setattr__(self, "project_root", root)
+
+    @classmethod
+    def default(cls):
+        return cls(config.PROJECT_ROOT)
+
+
+def resolve_project_path(path, action="操作", tool_context=None):
+    context = tool_context or ToolContext.default()
     requested_path = Path(path)
     if not requested_path.is_absolute():
-        requested_path = config.PROJECT_ROOT / requested_path
+        requested_path = context.project_root / requested_path
     resolved_path = requested_path.resolve()
     try:
-        resolved_path.relative_to(config.PROJECT_ROOT)
+        resolved_path.relative_to(context.project_root)
     except ValueError:
         return (None, f"错误：只能{action}当前项目目录里的文件。")
     return (resolved_path, None)
@@ -133,8 +153,8 @@ def is_sensitive_file(file_path):
     return name.startswith(".env") or name in config.SENSITIVE_FILE_NAMES
 
 
-def read_file(path):
-    file_path, error = resolve_project_path(path, "读取")
+def read_file(path, tool_context=None):
+    file_path, error = resolve_project_path(path, "读取", tool_context)
     if error:
         return error
     if is_sensitive_file(file_path):
@@ -153,8 +173,9 @@ def read_file(path):
         return f"错误：读取文件失败：{exc}"
 
 
-def write_file(path, content):
-    file_path, error = resolve_project_path(path, "写入")
+def write_file(path, content, tool_context=None):
+    context = tool_context or ToolContext.default()
+    file_path, error = resolve_project_path(path, "写入", context)
     if error:
         return error
     if is_sensitive_file(file_path):
@@ -191,7 +212,7 @@ def write_file(path, content):
         f"写入后行数：{len(new_lines)}",
     ]
     if file_existed:
-        summary.append(f"已创建备份：{backup_path.relative_to(config.PROJECT_ROOT)}")
+        summary.append(f"已创建备份：{backup_path.relative_to(context.project_root)}")
     else:
         summary.append("这是新文件，没有旧文件备份。")
     if old_content == new_content:
@@ -210,8 +231,9 @@ def write_file(path, content):
     return "\n".join(summary)
 
 
-def replace_text(path, old_text, new_text):
-    file_path, error = resolve_project_path(path, "修改")
+def replace_text(path, old_text, new_text, tool_context=None):
+    context = tool_context or ToolContext.default()
+    file_path, error = resolve_project_path(path, "修改", context)
     if error:
         return error
     if is_sensitive_file(file_path):
@@ -261,7 +283,7 @@ def replace_text(path, old_text, new_text):
     summary = [
         f"替换成功：{path}",
         "匹配次数：1",
-        f"已创建备份：{backup_path.relative_to(config.PROJECT_ROOT)}",
+        f"已创建备份：{backup_path.relative_to(context.project_root)}",
         "差异：",
     ]
     summary.extend(diff_lines)
@@ -306,17 +328,20 @@ def is_allowed_command(parts):
     return (False, "错误：当前只允许 python、pytest、git diff 这几类命令。")
 
 
-def run_command(command):
+def run_command(command, tool_context=None):
+    context = tool_context or ToolContext.default()
     parts, error = split_command(command)
     if error:
         return error
     allowed, error = is_allowed_command(parts)
     if not allowed:
         return error
+    if Path(parts[0]).name.lower() in {"python", "python.exe"}:
+        parts[0] = sys.executable
     try:
         completed = subprocess.run(
             parts,
-            cwd=config.PROJECT_ROOT,
+            cwd=context.project_root,
             capture_output=True,
             text=True,
             timeout=config.COMMAND_TIMEOUT_SECONDS,
@@ -340,38 +365,57 @@ def run_command(command):
     )
 
 
-def iter_project_files():
-    for dirpath, dirnames, filenames in os.walk(config.PROJECT_ROOT):
-        dirnames[:] = [
-            dirname for dirname in dirnames if dirname not in config.IGNORED_DIRS
-        ]
-        for filename in filenames:
-            file_path = Path(dirpath) / filename
-            if is_sensitive_file(file_path):
+def iter_project_files(tool_context=None):
+    context = tool_context or ToolContext.default()
+    for dirpath, dirnames, filenames in os.walk(context.project_root):
+        current_dir = Path(dirpath)
+        safe_dirnames = []
+        for dirname in dirnames:
+            directory = current_dir / dirname
+            if dirname in config.IGNORED_DIRS or directory.is_symlink():
                 continue
-            yield file_path
+            try:
+                directory.resolve().relative_to(context.project_root)
+            except (OSError, ValueError):
+                continue
+            safe_dirnames.append(dirname)
+        dirnames[:] = safe_dirnames
+
+        for filename in filenames:
+            file_path = current_dir / filename
+            if file_path.is_symlink() or is_sensitive_file(file_path):
+                continue
+            try:
+                resolved_path = file_path.resolve()
+                resolved_path.relative_to(context.project_root)
+            except (OSError, ValueError):
+                continue
+            if resolved_path.is_file() and not is_sensitive_file(resolved_path):
+                yield resolved_path
 
 
-def list_files():
+def list_files(tool_context=None):
+    context = tool_context or ToolContext.default()
     paths = []
-    for file_path in iter_project_files():
-        relative_path = file_path.relative_to(config.PROJECT_ROOT)
+    for file_path in iter_project_files(context):
+        relative_path = file_path.relative_to(context.project_root)
         paths.append(str(relative_path).replace("\\", "/"))
     if not paths:
         return "没有找到文件。"
     return "\n".join(sorted(paths))
 
 
-def search_text(keyword):
+def search_text(keyword, tool_context=None):
+    context = tool_context or ToolContext.default()
     if not keyword:
         return "错误：搜索关键词不能为空。"
     results = []
-    for file_path in iter_project_files():
+    for file_path in iter_project_files(context):
         try:
             with file_path.open("r", encoding="utf-8") as file:
                 for line_number, line in enumerate(file, start=1):
                     if keyword in line:
-                        relative_path = file_path.relative_to(config.PROJECT_ROOT)
+                        relative_path = file_path.relative_to(context.project_root)
                         display_path = str(relative_path).replace("\\", "/")
                         results.append(f"{display_path}:{line_number}: {line.strip()}")
                         if len(results) >= config.MAX_SEARCH_RESULTS:
@@ -386,19 +430,19 @@ def search_text(keyword):
     return "\n".join(results)
 
 
-def dispatch_tool(tool_name, arguments):
+def dispatch_tool(tool_name, arguments, tool_context=None):
     if tool_name == "list_files":
-        return list_files()
+        return list_files(tool_context)
     if tool_name == "read_file":
         path = arguments.get("path")
         if not path:
             return "错误：read_file 需要 path 参数。"
-        return read_file(path)
+        return read_file(path, tool_context)
     if tool_name == "search_text":
         keyword = arguments.get("keyword")
         if not keyword:
             return "错误：search_text 需要 keyword 参数。"
-        return search_text(keyword)
+        return search_text(keyword, tool_context)
     if tool_name == "write_file":
         path = arguments.get("path")
         content = arguments.get("content")
@@ -406,7 +450,7 @@ def dispatch_tool(tool_name, arguments):
             return "错误：write_file 需要 path 参数。"
         if content is None:
             return "错误：write_file 需要 content 参数。"
-        return write_file(path, content)
+        return write_file(path, content, tool_context)
     if tool_name == "replace_text":
         path = arguments.get("path")
         old_text = arguments.get("old_text")
@@ -417,31 +461,34 @@ def dispatch_tool(tool_name, arguments):
             return "错误：replace_text 需要 old_text 参数。"
         if new_text is None:
             return "错误：replace_text 需要 new_text 参数。"
-        return replace_text(path, old_text, new_text)
+        return replace_text(path, old_text, new_text, tool_context)
     if tool_name == "run_command":
         command = arguments.get("command")
         if not command:
             return "错误：run_command 需要 command 参数。"
-        return run_command(command)
+        return run_command(command, tool_context)
     return f"错误：未知工具：{tool_name}"
 
 
-def run_tool_call(tool_call):
+def run_tool_call(tool_call, tool_context=None):
     tool_name = tool_call.get("name")
     arguments = tool_call.get("arguments", {})
     if not tool_name:
         return "错误：tool call 缺少 name。"
     if not isinstance(arguments, dict):
         return "错误：tool call 的 arguments 必须是对象。"
-    return dispatch_tool(tool_name, arguments)
+    return dispatch_tool(tool_name, arguments, tool_context)
 
 
-def build_tool_result(tool_call):
-    return {"tool_call": tool_call, "result": run_tool_call(tool_call)}
+def build_tool_result(tool_call, tool_context=None):
+    return {
+        "tool_call": tool_call,
+        "result": run_tool_call(tool_call, tool_context),
+    }
 
 
-def build_tool_history(tool_call):
-    tool_result = build_tool_result(tool_call)
+def build_tool_history(tool_call, tool_context=None):
+    tool_result = build_tool_result(tool_call, tool_context)
     return [
         {"role": "user", "content": "请根据项目文件回答我的问题。"},
         {"role": "assistant", "tool_call": tool_call},

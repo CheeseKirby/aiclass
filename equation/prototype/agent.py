@@ -44,7 +44,7 @@ def choose_mini_agent_tool_calls(task):
         add_tool_call(
             tool_calls,
             "run_command",
-            {"command": "python -m py_compile prototype\\main.py"},
+            {"command": "python -m py_compile prototype/main.py"},
         )
     if any((keyword in task for keyword in ["写", "创建", "生成示例", "demo"])):
         add_tool_call(
@@ -54,11 +54,6 @@ def choose_mini_agent_tool_calls(task):
                 "path": "prototype/examples/equation-demo.txt",
                 "content": f"{config.AGENT_NAME} 收到任务：{task}\n",
             },
-        )
-        add_tool_call(
-            tool_calls,
-            "run_command",
-            {"command": "git diff -- prototype/examples/mini-agent-demo.txt"},
         )
     if len(tool_calls) == 1:
         add_tool_call(tool_calls, "read_file", {"path": "README.md"})
@@ -128,7 +123,7 @@ def describe_tool_call(tool_call):
     if name == "search_text":
         return f"搜索关键词 {arguments.get('keyword')}，定位相关代码。"
     if name == "write_file":
-        return f"写入 {arguments.get('path')}，演示 agent 修改文件。"
+        return f"写入 {arguments.get('path')}，完成任务要求的文件修改。"
     if name == "replace_text":
         return f"局部修改 {arguments.get('path')}，只替换唯一匹配的文本。"
     if name == "run_command":
@@ -162,18 +157,19 @@ def build_mini_agent_final_answer(task, steps):
             "它也发现了命令错误或失败结果，真实 agent 下一步应该继续分析错误。"
         )
     lines.append(
-        "注意：这是离线规则版，用来学习 agent loop；真实版本由 LLM 自己选择工具。"
+        "注意：这是离线确定性模式，用于验证工具循环和安全边界；真实模式由 LLM 自主选择工具。"
     )
     return "\n".join(lines)
 
 
-def run_mini_agent(task):
+def run_mini_agent(task, tool_context=None, return_data=False):
     if not task.strip():
-        return "错误：任务不能为空。"
+        result = {"error": "错误：任务不能为空。"}
+        return result if return_data else result["error"]
     steps = []
     visible_steps = []
     for index, tool_call in enumerate(choose_mini_agent_tool_calls(task), start=1):
-        result = tools.run_tool_call(tool_call)
+        result = tools.run_tool_call(tool_call, tool_context)
         steps.append(
             {
                 "step": index,
@@ -188,6 +184,7 @@ def run_mini_agent(task):
                 "plan": describe_tool_call(tool_call),
                 "tool_call": tool_call,
                 "observation": agent_logging.preview_text(result),
+                "recovery": agent_logging.classify_failure(result),
             }
         )
     output = {
@@ -196,6 +193,8 @@ def run_mini_agent(task):
         "steps": visible_steps,
         "final_answer": build_mini_agent_final_answer(task, steps),
     }
+    if return_data:
+        return output
     return json.dumps(output, ensure_ascii=False, indent=2)
 
 

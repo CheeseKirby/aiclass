@@ -10,6 +10,7 @@
 | `learning-plan.md` | 需要了解第 9–16 阶段完整路线时看 |
 | `cli-regression-baseline.md` | 查看 Equation v1 CLI 的兼容边界和验证方式 |
 | `module-boundaries.md` | 查看 v2 模块职责、依赖方向和迁移顺序 |
+| `eval-baseline.md` | 查看第 10 阶段离线评测契约和结果 |
 | `project-retrospective.md` | 查看第 0–8 阶段历史快照时看，不作为当前状态依据 |
 | `planning-phase.md` | 需要回顾 Agent 初始设计原理时看 |
 | `../notes/learning-log.md` | 查看当前状态或记录本次开发时看 |
@@ -33,7 +34,7 @@
 ```text
 ../ROADMAP.md
 -> learning-plan.md 的当前阶段
--> module-boundaries.md
+-> eval-baseline.md
 -> ../notes/learning-log.md
 -> ../../equation/README.md
 ```

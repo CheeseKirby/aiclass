@@ -118,7 +118,7 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--offline-agent-file":
         print(run_offline_agent_file(sys.argv[2]))
         return
-    if len(sys.argv) >= 3 and sys.argv[1] == "--mini-agent":
+    if len(sys.argv) >= 3 and sys.argv[1] in {"--mini-agent", "--offline-agent"}:
         print(agent.run_mini_agent(" ".join(sys.argv[2:])))
         return
     if len(sys.argv) >= 3 and sys.argv[1] == "--agent-chat":
@@ -152,7 +152,7 @@ def main():
         sys.exit(1)
     client = config.load_openai_client()
     history = [{"role": "developer", "content": config.SYSTEM_INSTRUCTIONS}]
-    print(f"{config.AGENT_NAME} - 第 1 阶段：命令行 GPT 聊天")
+    print(f"{config.AGENT_NAME} - Coding Agent")
     print("输入 exit 或 quit 退出。")
     print(f"当前模型：{model}")
     print(f"当前 API 模式：{api_style}")

@@ -1,7 +1,7 @@
 # Equation v2 模块边界
 
 > 设计日期：2026-08-31
-> 实施状态：已完成；54 项自动测试通过。
+> 实施状态：已完成；当前 65 项自动测试通过。
 
 本设计用于把 `equation/prototype/main.py` 的 55 个顶层函数逐步拆分，同时保持 [Equation v1 CLI 回归基线](cli-regression-baseline.md) 不变。
 
@@ -71,4 +71,4 @@ flowchart TD
 
 - 55 个实现函数已迁移到六个职责模块，`main.py` 不再定义实现函数。
 - 模块依赖和配置唯一所有权由 `tests/test_module_boundaries.py` 自动检查。
-- v1 CLI 回归测试继续通过；首批 10 个 eval seed 位于 `equation/evals/seed_tasks.jsonl`。
+- v1 CLI 回归测试继续通过；14 个离线 eval case 位于 `equation/evals/seed_tasks.jsonl`。

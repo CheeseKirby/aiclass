@@ -35,6 +35,7 @@ run_command
 ../tests/test_cli_regression.py        v1 CLI 兼容
 ../tests/test_module_boundaries.py     模块所有权与依赖方向
 ../tests/test_eval_seeds.py            eval seed 格式与安全约束
+../tests/test_eval_runner.py           隔离执行、分级与报告
 ../tests/test_replace_text.py          局部修改和安全边界
 ../tests/test_agent_logging.py         日志和参数脱敏
 ../tests/test_error_recovery.py        错误分类

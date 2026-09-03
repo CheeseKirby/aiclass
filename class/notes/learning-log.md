@@ -9,10 +9,10 @@
 ```text
 第一季第 0–8 阶段：已完成
 当前版本：Equation v2 模块化原型
-测试基线：54 项自动测试通过
-已完成阶段：第 9 阶段：模块化与工程基线
-当前阶段：第 10 阶段：Agent Eval 与数据闭环
-下一里程碑：实现 eval runner 并生成 baseline 报告
+测试基线：65 项自动测试通过，14/14 离线 eval 通过
+已完成阶段：第 10 阶段：Agent Eval 与数据闭环
+当前阶段：第 11 阶段：RAG 与信息检索
+下一里程碑：定义检索接口并建立 RAG eval
 ```
 
 ## 记录模板
@@ -201,4 +201,47 @@ GitHub 仓库名称保持 beru，Agent 与项目正式名称统一为 Equation�
 ```text
 Equation 已具备模块化核心运行时、确定性安全边界、54 项自动测试和首批 10 个 eval seed。
 当前继续推进第 10 阶段：实现隔离 eval runner 和 baseline 报告。
+```
+## 2026-09-03：完成第 10 阶段 Agent Eval 基础
+
+### 学到了什么
+
+```text
+工具契约评测和 Agent 行为评测必须分开，不能把预期工具提前交给 Agent。
+评测可信度首先来自隔离、严格 schema 和可复现结果，而不是复杂 grader。
+工具执行上下文应显式传入，避免测试通过修改全局项目根目录实现隔离。
+```
+
+### 做了什么
+
+```text
+新增离线 eval runner，支持严格 JSONL 校验、case 选择、JSON 报告和稳定退出码。
+把 seed 扩展为 10 个工具 case 与 4 个 Agent case，并在独立临时工作区运行。
+为文件工具加入显式 ToolContext，修复 replace_text 备份路径仍依赖全局根目录的问题。
+文件遍历跳过符号链接和解析后越界项，避免搜索跨出显式工作区。
+正式提供 --offline-agent，同时保留 --mini-agent 兼容入口。
+新增 offline-v1 baseline、CI 质量门和第 10 阶段说明。
+```
+
+### 验证结果
+
+```text
+65 项自动测试全部通过。
+14/14 离线 eval case 通过，其中工具 10/10、Agent 4/4、安全 3/3。
+Black、py_compile 和 git diff --check 通过。
+测试和 eval 不访问真实密钥、模型客户端或外部网络，也不修改仓库文件。
+```
+
+### 设计取舍
+
+```text
+grader 暂时与 runner 放在同一文件，避免过早拆分空模块。
+baseline 只记录离线可测指标，不虚构 token、API 成本或模型延迟。
+日常 eval 结果不提交，仓库只保留命名 baseline。
+```
+
+### 下一步
+
+```text
+进入第 11 阶段，先定义最小检索数据契约和 RAG eval，再实现具体 Retriever。
 ```

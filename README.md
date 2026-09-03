@@ -8,9 +8,9 @@ Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标�
 版本：Equation v2
 核心运行时：已完成
 模块化：已完成
-自动测试：54 项通过
-Agent eval seeds：10 个
-当前里程碑：Eval runner 与 baseline
+自动测试：65 项通过
+离线 eval：14/14 通过
+当前里程碑：第 11 阶段 RAG 与信息检索
 ```
 
 ## 核心能力
@@ -25,7 +25,8 @@ Agent eval seeds：10 个
 - 结构化 JSONL 运行日志
 - 错误分类、恢复建议与有限重试
 - 完整轮次上下文压缩
-- CLI 兼容入口和离线验证模式
+- CLI 兼容入口和离线确定性验证模式
+- 隔离工作区 eval runner、严格 seed 契约和 JSON baseline
 
 ## 架构
 
@@ -105,14 +106,17 @@ python prototype\main.py --agent-chat-trace "检查 prototype/agent.py 是否存
 在 `equation/` 中运行：
 
 ```powershell
+python -m black --check prototype tests evals
 python -m unittest discover -s tests -v
-python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py
+python -m evals.runner
+python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py evals\__init__.py evals\runner.py
 ```
 
 当前基线：
 
 ```text
-54 tests passed
+65 tests passed
+14/14 offline eval cases passed
 ```
 
 ## 开发路线
@@ -122,8 +126,8 @@ Equation 将按以下顺序推进为完整 Agent 项目：
 ```text
 核心 Agent runtime       已完成
 模块化与回归基线         已完成
-Agent Eval 与数据闭环    进行中
-RAG 与信息检索           计划中
+Agent Eval 与数据闭环    已完成
+RAG 与信息检索           当前阶段
 MCP、状态与持久执行      计划中
 API、Docker 与可观测性   计划中
 ```
@@ -134,6 +138,7 @@ API、Docker 与可观测性   计划中
 class/ROADMAP.md
 class/docs/module-boundaries.md
 class/docs/cli-regression-baseline.md
+class/docs/eval-baseline.md
 class/notes/learning-log.md
 ```
 

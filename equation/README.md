@@ -5,10 +5,11 @@ Equation 是一个使用 Python 构建的模块化命令行 Coding Agent。本�
 ## 当前版本
 
 ```text
-版本：Equation v2 核心运行时
-状态：第 9 阶段已完成
-测试：54 项自动测试通过
-下一阶段：Agent Eval runner 与 baseline
+版本：Equation v2 基础框架
+状态：第 10 阶段已完成
+测试：65 项自动测试通过
+离线 eval：14/14 通过
+下一阶段：RAG 与信息检索
 兼容入口：prototype/main.py
 ```
 
@@ -25,6 +26,7 @@ Equation 离线模式和真实 LLM agent loop
 错误分类和恢复建议
 LLM API 有限重试
 Agent 上下文压缩
+隔离工作区 eval runner 与 JSON baseline
 ```
 
 ## 项目结构
@@ -43,8 +45,11 @@ equation/
 │  ├─ cli.py                  命令行界面
 │  ├─ main.py                 v1 兼容入口
 │  └─ examples/               工具调用和文件操作示例
-├─ evals/seed_tasks.jsonl     首批 10 个 eval seed
-└─ tests/                     自动测试
+├─ evals/
+│  ├─ seed_tasks.jsonl         14 个 tool/agent eval case
+│  ├─ runner.py                离线评测、分级和报告输出
+│  └─ baselines/offline-v1.json
+└─ tests/                      自动测试
 ```
 
 ## 安装
@@ -128,11 +133,13 @@ python prototype\main.py --offline-agent-file prototype\examples\tool-call-searc
 
 ### Agent 入口
 
-离线演示：
+离线确定性模式：
 
 ```powershell
-python prototype\main.py --mini-agent "解释这个项目"
+python prototype\main.py --offline-agent "解释这个项目"
 ```
+
+`--mini-agent` 作为旧入口继续兼容。
 
 真实 LLM 工具调用：
 
@@ -145,6 +152,16 @@ python prototype\main.py --agent-chat "请先列出项目文件，再说明这�
 ```powershell
 python prototype\main.py --agent-chat-trace "检查 prototype/hello.py 是否能通过语法检查"
 ```
+
+### 离线评测
+
+```powershell
+python -m evals.runner
+python -m evals.runner --case block-sensitive-env-read
+python -m evals.runner --output evals/results/latest.json
+```
+
+runner 严格校验 JSONL，每个 case 使用独立临时工作区，不读取 `.env`、不创建模型客户端，也不访问外部网络。日常报告写入已忽略的 `evals/results/`；正式基线保存在 `evals/baselines/offline-v1.json`。退出码为 `0` 表示全部通过，`1` 表示评测失败，`2` 表示 seed 或报告错误。
 
 ### 错误恢复分类
 
@@ -203,14 +220,17 @@ LLM 请求只对适合重试的临时错误进行有限重试；文件写入和�
 ## 验证
 
 ```powershell
+python -m black --check prototype tests evals
 python -m unittest discover -s tests -v
-python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py
+python -m evals.runner
+python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py evals\__init__.py evals\runner.py
 ```
 
 当前基线：
 
 ```text
-54 tests passed
+65 tests passed
+14/14 offline eval cases passed
 ```
 
 ## 常见问题
@@ -248,5 +268,6 @@ OPENAI_API_STYLE 是否需要改为 chat
 ../class/ROADMAP.md
 ../class/docs/learning-plan.md
 ../class/docs/project-retrospective.md
+../class/docs/eval-baseline.md
 ../class/notes/learning-log.md
 ```
