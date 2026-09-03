@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from prototype import main
+from prototype import config, main, tools
 
 
 def make_tool_round(call_id, path, result):
@@ -51,7 +51,9 @@ def make_sdk_tool_call(call_id, name, arguments):
     return SimpleNamespace(
         id=call_id,
         type="function",
-        function=SimpleNamespace(name=name, arguments=json.dumps(arguments, ensure_ascii=False)),
+        function=SimpleNamespace(
+            name=name, arguments=json.dumps(arguments, ensure_ascii=False)
+        ),
     )
 
 
@@ -60,7 +62,9 @@ class ContextCompactionTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.project_root = Path(self.temp_dir.name) / "project"
         self.project_root.mkdir()
-        self.project_root_patch = patch.object(main, "PROJECT_ROOT", self.project_root)
+        self.project_root_patch = patch.object(
+            config, "PROJECT_ROOT", self.project_root
+        )
         self.project_root_patch.start()
 
     def tearDown(self):
@@ -69,7 +73,10 @@ class ContextCompactionTests(unittest.TestCase):
 
     def read_log_records(self):
         log_path = self.project_root / "logs" / "agent-events.jsonl"
-        return [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+        return [
+            json.loads(line)
+            for line in log_path.read_text(encoding="utf-8").splitlines()
+        ]
 
     def test_small_context_is_returned_without_changes(self):
         messages = [
@@ -167,19 +174,27 @@ class ContextCompactionTests(unittest.TestCase):
         )
         client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
 
-        with patch.object(main, "CONTEXT_MAX_CHARS", 1_200):
-            with patch.object(main, "dispatch_tool", return_value="R" * 5_000 + "RESULT-END"):
-                trace = json.loads(main.ask_gpt_with_tools_trace(client, "test-model", "任务"))
+        with patch.object(config, "CONTEXT_MAX_CHARS", 1_200):
+            with patch.object(
+                tools, "dispatch_tool", return_value="R" * 5_000 + "RESULT-END"
+            ):
+                trace = json.loads(
+                    main.ask_gpt_with_tools_trace(client, "test-model", "任务")
+                )
 
         records = self.read_log_records()
         second_request_messages = completions.calls[1]["messages"]
-        compact_event = next(record for record in records if record["event"] == "context_compacted")
+        compact_event = next(
+            record for record in records if record["event"] == "context_compacted"
+        )
 
         self.assertEqual(trace["final_answer"], "已经根据压缩上下文完成")
         self.assertEqual(len(trace["context_compactions"]), 1)
         self.assertEqual(trace["context_compactions"][0]["round"], 2)
         self.assertLessEqual(main.messages_char_count(second_request_messages), 1_200)
-        self.assertNotIn("RESULT-END", json.dumps(second_request_messages, ensure_ascii=False))
+        self.assertNotIn(
+            "RESULT-END", json.dumps(second_request_messages, ensure_ascii=False)
+        )
         self.assertEqual(compact_event["round"], 2)
         self.assertGreater(compact_event["before_chars"], compact_event["after_chars"])
 

@@ -1,68 +1,148 @@
-# Mini Agent 学习项目
+# Equation
 
-这是一个从零学习并实现 AI Coding Agent 的工作区，包含课程资料和可运行的 Python 实践项目。
+Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标是实现一套完整、可评测、可扩展并可部署的 Agent 系统，而不是停留在教学 Demo 或一次性脚本。
 
 ## 当前状态
 
 ```text
-第一季第 0–8 阶段：已完成
-当前版本：Mini Code Agent v1
-测试基线：37 项自动测试通过
-当前阶段：第 9 阶段准备——模块化与工程基线
-当前里程碑：冻结 v1 行为、建立回归清单、设计模块边界
+版本：Equation v2
+核心运行时：已完成
+模块化：已完成
+自动测试：54 项通过
+Agent eval seeds：10 个
+当前里程碑：Eval runner 与 baseline
 ```
 
-## 目录
+## 核心能力
+
+- 基于 LLM 的多轮 Agent loop
+- `list_files`、`read_file`、`search_text`
+- `write_file`、`replace_text`
+- 受限 `run_command`
+- Tool schema、tool call、tool result 与工具分发
+- 项目路径隔离和敏感文件保护
+- 命令白名单、危险 shell token 拒绝和 timeout
+- 结构化 JSONL 运行日志
+- 错误分类、恢复建议与有限重试
+- 完整轮次上下文压缩
+- CLI 兼容入口和离线验证模式
+
+## 架构
 
 ```text
-class/      当前学习路线、课程文档、学习日志和历史归档
-myclaude/   Mini Code Agent 实践代码、示例和测试
+CLI
+ └─ Agent loop
+     ├─ Context management
+     ├─ Agent logging and recovery
+     └─ Tools
+         └─ Configuration and security limits
 ```
 
-## 从哪里开始
+实现保持单向依赖：
 
-### 继续学习
+```text
+cli -> agent -> context -> agent_logging -> tools -> config
+```
 
-依次阅读：
+部分上层模块会直接使用更底层模块，但底层模块不会反向依赖上层。`prototype/main.py` 仅作为 v1 兼容入口。
+
+## 仓库结构
+
+```text
+equation/                    Equation 源码、测试、eval seeds 和运行手册
+class/                       架构决策、开发路线、开发日志和历史资料
+README.md                    项目总览
+```
+
+## 快速开始
+
+```powershell
+cd equation
+python -m pip install -r requirements.txt
+python prototype\main.py --config-status
+python prototype\main.py --show-tools
+```
+
+配置 `equation/.env`：
+
+```text
+OPENAI_API_KEY=你的 API key
+OPENAI_MODEL=你的模型名
+OPENAI_API_STYLE=responses
+```
+
+如果使用兼容服务，可额外设置：
+
+```text
+OPENAI_BASE_URL=https://你的接口地址/v1
+OPENAI_API_STYLE=chat
+```
+
+## 运行 Equation
+
+普通聊天：
+
+```powershell
+python prototype\main.py
+```
+
+Agent 工具循环：
+
+```powershell
+python prototype\main.py --agent-chat "检查项目结构并说明主要模块"
+```
+
+显示执行轨迹：
+
+```powershell
+python prototype\main.py --agent-chat-trace "检查 prototype/agent.py 是否存在明显问题"
+```
+
+完整 CLI 和安全说明见 `equation/README.md`。
+
+## 验证
+
+在 `equation/` 中运行：
+
+```powershell
+python -m unittest discover -s tests -v
+python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py
+```
+
+当前基线：
+
+```text
+54 tests passed
+```
+
+## 开发路线
+
+Equation 将按以下顺序推进为完整 Agent 项目：
+
+```text
+核心 Agent runtime       已完成
+模块化与回归基线         已完成
+Agent Eval 与数据闭环    进行中
+RAG 与信息检索           计划中
+MCP、状态与持久执行      计划中
+API、Docker 与可观测性   计划中
+```
+
+路线和架构记录：
 
 ```text
 class/ROADMAP.md
-class/docs/learning-plan.md
+class/docs/module-boundaries.md
+class/docs/cli-regression-baseline.md
 class/notes/learning-log.md
 ```
 
-### 了解已完成项目
+## 安全原则
 
-```text
-class/docs/project-retrospective.md
-myclaude/README.md
-```
-
-### 查看全部文档
-
-```text
-class/docs/README.md
-```
-
-## 快速验证
-
-在 `myclaude/` 目录运行：
-
-```powershell
-python -m pip install -r requirements.txt
-python -m pytest -q
-python -m py_compile prototype\main.py
-```
-
-## 工作约定
-
-- 课程、路线和学习日志放在 `class/`。
-- 实践代码、测试和示例放在 `myclaude/`。
-- 历史资料放在 `class/docs/archive/` 和 `class/notes/archive/`。
-- 不提交 `.env`、API key、日志、缓存和备份文件。
-
-## GitHub
-
-```text
-https://github.com/CheeseKirby/miniagent
-```
+- 文件操作只能位于 Equation 项目目录内。
+- `.env`、`api.txt` 等敏感文件不可通过 Agent 工具读取或修改。
+- 写入已有文件前创建备份。
+- `replace_text` 必须唯一匹配。
+- 命令执行使用白名单、无 shell 模式和超时限制。
+- 未知错误默认停止，不盲目重试有副作用操作。
+- 不提交 API key、运行日志、缓存或备份文件。

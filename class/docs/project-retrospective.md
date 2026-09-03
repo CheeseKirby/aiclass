@@ -1,4 +1,6 @@
-# Mini Code Agent 八阶段项目总复盘
+# Equation 八阶段项目总复盘
+
+> **历史快照：** 本文记录 2026-07-17 完成第 0–8 阶段时的状态，其中单文件规模和测试数量等指标已被后续版本取代。当前状态以仓库根目录 `README.md` 和 `class/ROADMAP.md` 为准。
 
 > 复盘日期：2026-07-17
 >
@@ -6,17 +8,17 @@
 
 ## 1. 项目一句话说明
 
-这是一个从零实现的 Python 命令行 Mini Code Agent：模型负责判断下一步，Python 程序负责安全地读取、搜索、修改文件和执行受限命令，并把工具结果继续交回模型，形成可观察、可测试、可恢复的 agent loop。
+这是一个从零实现的 Python 命令行 Equation：模型负责判断下一步，Python 程序负责安全地读取、搜索、修改文件和执行受限命令，并把工具结果继续交回模型，形成可观察、可测试、可恢复的 agent loop。
 
 ## 2. 当前可验证状态
 
 | 项目 | 当前状态 |
 |---|---|
-| 主要实现 | `myclaude/prototype/main.py` |
+| 主要实现 | `equation/prototype/main.py` |
 | 代码规模 | 约 1600 行单文件教学原型 |
 | 自动测试 | 37 项测试通过 |
 | 工具 | `list_files`、`read_file`、`search_text`、`write_file`、`replace_text`、`run_command` |
-| Agent 入口 | 离线 mini agent、真实 Chat Completions tool calling、可打印 trace 的 agent loop |
+| Agent 入口 | Equation 离线模式、真实 Chat Completions tool calling、可打印 trace 的 agent loop |
 | 安全机制 | 项目目录限制、敏感文件拒绝、命令白名单、危险 shell token 拒绝、timeout、最大轮数 |
 | 可靠性机制 | 结构化 JSONL 日志、错误分类、有限 API 重试、上下文压缩 |
 | API 兼容 | OpenAI Responses API 普通聊天；Chat Completions tools Agent；支持兼容中转配置 |
@@ -24,9 +26,9 @@
 验证命令：
 
 ```powershell
-cd ..\myclaude
-python -m pytest -q
-python -m py_compile prototype\main.py
+cd ..\equation
+python -m unittest discover -s tests -v
+python -m py_compile prototype\main.py prototype\hello.py
 python prototype\main.py --config-status
 ```
 
@@ -41,7 +43,7 @@ python prototype\main.py --config-status
 | 第 4 阶段 | Tool schema、tool call、tool result | `TOOL_SCHEMAS`、工具分发和离线历史模拟 |
 | 第 5 阶段 | 有副作用的文件写入 | `write_file`、`.bak`、diff；后续升级为 `replace_text` |
 | 第 6 阶段 | 命令执行、安全白名单、timeout | `run_command`、`split_command`、`is_allowed_command` |
-| 第 7 阶段 | Agent loop 和停止条件 | 离线 mini agent 与真实 LLM 多轮 tool loop |
+| 第 7 阶段 | Agent loop 和停止条件 | Equation 离线模式 与真实 LLM 多轮 tool loop |
 | 第 8 阶段 | 安全、日志、测试、恢复、上下文 | 37 项测试、JSONL、recovery、retry、compaction |
 
 ## 4. 当前架构
@@ -86,7 +88,7 @@ flowchart TD
 
 ### 5.4 已经形成测试驱动的学习证据
 
-`myclaude/tests/` 覆盖局部替换、日志脱敏、错误恢复、有限重试和上下文压缩。测试不是装饰，而是用来保护安全边界和回归行为。
+`equation/tests/` 覆盖局部替换、日志脱敏、错误恢复、有限重试和上下文压缩。测试不是装饰，而是用来保护安全边界和回归行为。
 
 ## 6. 当前最明显的短板
 
@@ -113,7 +115,7 @@ class/                       当前课程入口
   notes/learning-log.md
 class/docs/archive/          第一季和早期课程归档
 class/notes/archive/         完整历史学习日志
-myclaude/                    可运行实践项目
+equation/                    可运行实践项目
   README.md
   prototype/main.py
   prototype/examples/

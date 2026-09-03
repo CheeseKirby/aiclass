@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from prototype import main
+from prototype import config, main
 
 
 class FakeCompletions:
@@ -35,7 +35,9 @@ def make_tool_call(call_id, name, arguments):
     return SimpleNamespace(
         id=call_id,
         type="function",
-        function=SimpleNamespace(name=name, arguments=json.dumps(arguments, ensure_ascii=False)),
+        function=SimpleNamespace(
+            name=name, arguments=json.dumps(arguments, ensure_ascii=False)
+        ),
     )
 
 
@@ -44,7 +46,9 @@ class AgentLoggingTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.project_root = Path(self.temp_dir.name) / "project"
         self.project_root.mkdir()
-        self.project_root_patch = patch.object(main, "PROJECT_ROOT", self.project_root)
+        self.project_root_patch = patch.object(
+            config, "PROJECT_ROOT", self.project_root
+        )
         self.project_root_patch.start()
 
     def tearDown(self):
@@ -53,16 +57,23 @@ class AgentLoggingTests(unittest.TestCase):
 
     def read_log_records(self):
         log_path = self.project_root / "logs" / "agent-events.jsonl"
-        return [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+        return [
+            json.loads(line)
+            for line in log_path.read_text(encoding="utf-8").splitlines()
+        ]
 
     def test_log_agent_event_appends_independent_json_lines(self):
         first_error = main.log_agent_event("run-1", "agent_started", task_chars=12)
-        second_error = main.log_agent_event("run-1", "agent_finished", status="completed")
+        second_error = main.log_agent_event(
+            "run-1", "agent_finished", status="completed"
+        )
 
         records = self.read_log_records()
         self.assertIsNone(first_error)
         self.assertIsNone(second_error)
-        self.assertEqual([record["event"] for record in records], ["agent_started", "agent_finished"])
+        self.assertEqual(
+            [record["event"] for record in records], ["agent_started", "agent_finished"]
+        )
         self.assertEqual({record["run_id"] for record in records}, {"run-1"})
         datetime.fromisoformat(records[0]["time"])
 
@@ -91,13 +102,17 @@ class AgentLoggingTests(unittest.TestCase):
     def test_tool_result_status_handles_errors_and_exit_codes(self):
         self.assertEqual(main.tool_result_status("错误：被拒绝"), "error")
         self.assertEqual(main.tool_result_status("exit code：0\nstdout：\nok"), "ok")
-        self.assertEqual(main.tool_result_status("exit code：2\nstderr：\nfailed"), "error")
+        self.assertEqual(
+            main.tool_result_status("exit code：2\nstderr：\nfailed"), "error"
+        )
 
     def test_trace_writes_safe_lifecycle_events(self):
         secret_task = "请读取文件，任务里包含 private-task-secret"
         secret_file_content = "private-file-secret"
         api_key = "private-api-key"
-        (self.project_root / "README.md").write_text(secret_file_content, encoding="utf-8")
+        (self.project_root / "README.md").write_text(
+            secret_file_content, encoding="utf-8"
+        )
         tool_call = make_tool_call("call-1", "read_file", {"path": "README.md"})
         client = SimpleNamespace(
             chat=SimpleNamespace(
@@ -111,7 +126,9 @@ class AgentLoggingTests(unittest.TestCase):
         )
 
         with patch.dict(os.environ, {"OPENAI_API_KEY": api_key}):
-            trace_text = main.ask_gpt_with_tools_trace(client, "test-model", secret_task)
+            trace_text = main.ask_gpt_with_tools_trace(
+                client, "test-model", secret_task
+            )
 
         trace = json.loads(trace_text)
         records = self.read_log_records()
@@ -145,7 +162,9 @@ class AgentLoggingTests(unittest.TestCase):
             )
         )
 
-        trace = json.loads(main.ask_gpt_with_tools_trace(client, "test-model", "读取", max_steps=1))
+        trace = json.loads(
+            main.ask_gpt_with_tools_trace(client, "test-model", "读取", max_steps=1)
+        )
         records = self.read_log_records()
 
         self.assertIn("达到最大工具调用轮数", trace["final_answer"])
@@ -156,7 +175,9 @@ class AgentLoggingTests(unittest.TestCase):
         api_key = "private-api-key"
         client = SimpleNamespace(
             chat=SimpleNamespace(
-                completions=FailingCompletions(RuntimeError(f"request failed: {api_key}"))
+                completions=FailingCompletions(
+                    RuntimeError(f"request failed: {api_key}")
+                )
             )
         )
 

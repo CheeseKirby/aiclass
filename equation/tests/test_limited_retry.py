@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from prototype import main
+from prototype import agent, config, main
 
 
 class SequenceCompletions:
@@ -31,7 +31,9 @@ class LimitedRetryTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.project_root = Path(self.temp_dir.name) / "project"
         self.project_root.mkdir()
-        self.project_root_patch = patch.object(main, "PROJECT_ROOT", self.project_root)
+        self.project_root_patch = patch.object(
+            config, "PROJECT_ROOT", self.project_root
+        )
         self.project_root_patch.start()
 
     def tearDown(self):
@@ -40,7 +42,10 @@ class LimitedRetryTests(unittest.TestCase):
 
     def read_log_records(self):
         log_path = self.project_root / "logs" / "agent-events.jsonl"
-        return [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+        return [
+            json.loads(line)
+            for line in log_path.read_text(encoding="utf-8").splitlines()
+        ]
 
     def test_retries_temporary_failures_with_exponential_backoff(self):
         outcomes = [
@@ -113,7 +118,9 @@ class LimitedRetryTests(unittest.TestCase):
                         sleep_function=sleep,
                     )
 
-                self.assertEqual(main.classify_failure(f"错误：{message}"), expected_recovery)
+                self.assertEqual(
+                    main.classify_failure(f"错误：{message}"), expected_recovery
+                )
                 self.assertEqual(request.call_count, 1)
                 sleep.assert_not_called()
 
@@ -132,8 +139,10 @@ class LimitedRetryTests(unittest.TestCase):
         )
         client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
 
-        with patch.object(main.time, "sleep") as sleep:
-            trace = json.loads(main.ask_gpt_with_tools_trace(client, "test-model", "任务"))
+        with patch.object(agent.time, "sleep") as sleep:
+            trace = json.loads(
+                main.ask_gpt_with_tools_trace(client, "test-model", "任务")
+            )
 
         records = self.read_log_records()
         self.assertEqual(trace["final_answer"], "重试后成功")
@@ -147,7 +156,9 @@ class LimitedRetryTests(unittest.TestCase):
         )
         self.assertEqual(completions.call_count, 2)
         sleep.assert_called_once_with(1)
-        retry_record = next(record for record in records if record["event"] == "llm_retry_scheduled")
+        retry_record = next(
+            record for record in records if record["event"] == "llm_retry_scheduled"
+        )
         self.assertEqual(retry_record["round"], 1)
         self.assertEqual(retry_record["attempt"], 1)
         self.assertEqual(retry_record["next_attempt"], 2)

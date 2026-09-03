@@ -99,7 +99,7 @@ class/AGENTS.md
 class/docs/
 class/notes/
 class/prompts/
-myclaude/prototype/
+equation/prototype/
 ```
 
 根目录只保留入口说明：
@@ -120,20 +120,20 @@ AGENTS.md
 下一步：
 
 ```text
-后续课程文档在 class/ 里继续推进，原型代码在 myclaude/ 里继续推进。
+后续课程文档在 class/ 里继续推进，原型代码在 equation/ 里继续推进。
 ```
 
-## 2026-07-02：在 myclaude 创建实践项目并开始第 1 阶段
+## 2026-07-02：在 equation 创建实践项目并开始第 1 阶段
 
 今天创建了实践项目工作目录：
 
 ```text
-D:\git4admin\new claude\myclaude
+D:\git4admin\new claude\equation
 ```
 
 以后课程文档、提示词和学习日志放在 `class/`。
 
-实践项目代码放在 `myclaude/`。
+实践项目代码放在 `equation/`。
 
 第 1 阶段新增了：
 
@@ -209,22 +209,22 @@ docs/planning-phase.md
 先确认我能回答 docs/planning-phase.md 里的 6 个检查问题，再继续第 1 阶段。
 ```
 
-## 2026-07-02：整理 class 和 myclaude 职责
+## 2026-07-02：整理 class 和 equation 职责
 
 今天把 `D:\git4admin\new claude` 下的内容重新整理成两个核心目录：
 
 ```text
 class/     学习课程内容
-myclaude/  学习实践项目
+equation/  学习实践项目
 ```
 
 已经处理：
 
 ```text
 1. class/ 保留 README.md、ROADMAP.md、AGENTS.md、docs/、notes/、prompts/。
-2. myclaude/ 保留 README.md、AGENTS.md、requirements.txt、prototype/。
-3. 把 myclaude/docs、myclaude/notes、myclaude/prompts 中的课程资料合并回 class/。
-4. 删除重复的 class/prototype 和 myclaude/ROADMAP.md。
+2. equation/ 保留 README.md、AGENTS.md、requirements.txt、prototype/。
+3. 把 equation/docs、equation/notes、equation/prompts 中的课程资料合并回 class/。
+4. 删除重复的 class/prototype 和 equation/ROADMAP.md。
 5. 清理 prototype/__pycache__ 和 _previous-root-entry 这类临时内容。
 ```
 
@@ -232,7 +232,7 @@ myclaude/  学习实践项目
 
 ```text
 以后先在 class/ 学概念、看路线、写学习日志。
-真正写代码和运行命令时，再进入 myclaude/。
+真正写代码和运行命令时，再进入 equation/。
 这样课程资料和实践项目不会混在一起。
 ```
 
@@ -240,7 +240,7 @@ myclaude/  学习实践项目
 
 ```text
 按 class/docs/planning-phase.md 和 class/ROADMAP.md 继续学习。
-如果需要写代码，只改 myclaude/ 下的实践项目。
+如果需要写代码，只改 equation/ 下的实践项目。
 ```
 
 ## 2026-07-02：初始化 Git 同步入口
@@ -264,7 +264,7 @@ origin 已指向 CheeseKirby/aiclass。
 
 ```text
 git status
-git add .gitignore AGENTS.md README.md class myclaude
+git add .gitignore AGENTS.md README.md class equation
 git commit -m "chore: organize course and practice workspace"
 git push -u origin main
 ```
@@ -327,7 +327,7 @@ class/docs/course-outline.md
 
 ```text
 以后换到别的对话窗口，也可以先让 Codex 读 course-outline.md。
-它会知道课程资料在 class/，实践代码在 myclaude/，并且知道应该按哪个阶段继续。
+它会知道课程资料在 class/，实践代码在 equation/，并且知道应该按哪个阶段继续。
 ```
 
 下一步：
@@ -368,7 +368,7 @@ Get-Content class/ROADMAP.md
 Get-Content class/docs/planning-phase.md
 Get-Content class/docs/course-outline.md
 Get-Content class/notes/learning-log.md
-Get-Content myclaude/prototype/main.py
+Get-Content equation/prototype/main.py
 ```
 
 遇到了什么错误：
@@ -396,7 +396,7 @@ rg 在当前环境里运行被拒绝，所以改用 PowerShell 的 Get-Content �
 今天新增了：
 
 ```text
-myclaude/prototype/hello.py
+equation/prototype/hello.py
 ```
 
 这个文件用来练习：
@@ -505,10 +505,10 @@ read_file(path) 以后不能随便读取任何绝对路径，因为这可能读�
 今天查看了：
 
 ```text
-myclaude/requirements.txt
-myclaude/README.md
-myclaude/prototype/README.md
-myclaude/prototype/main.py
+equation/requirements.txt
+equation/README.md
+equation/prototype/README.md
+equation/prototype/main.py
 ```
 
 当前 main.py 的目标：
@@ -652,9 +652,9 @@ main.py 启动时会先检查 openai 包是否安装。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 今天学到的概念：
@@ -706,9 +706,9 @@ main.py 语法检查通过。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 新增环境变量：
@@ -822,9 +822,9 @@ OPENAI_API_STYLE 表示“这个服务支持哪种接口格式”。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 新增内容：
@@ -878,9 +878,9 @@ GPT 本身不能直接读电脑文件。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 新增能力：
@@ -892,7 +892,7 @@ read_file(path)
 安全限制：
 
 ```text
-只能读取 myclaude/ 项目目录里的文件。
+只能读取 equation/ 项目目录里的文件。
 不能读取 .env。
 不能读取太大的文件。
 当前只支持 UTF-8 文本文件。
@@ -974,9 +974,9 @@ coding agent 不能一开始把整个项目都塞给 GPT。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 新增能力：
@@ -1018,7 +1018,7 @@ python prototype\main.py --search-text definitely-not-in-this-project
 
 ```text
 main.py 语法检查通过。
---list-files 能列出 myclaude/ 项目文件。
+--list-files 能列出 equation/ 项目文件。
 --search-text read_file 能返回匹配的文件路径和行号。
 搜索不存在的关键词时，会提示没有找到关键词。
 ```
@@ -1082,15 +1082,15 @@ tool dispatch 是 Python 收到工具名和参数后，选择对应工具函数�
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 parse_tool_arguments(items)：解析命令行传入的 key=value 工具参数。
 dispatch_tool(tool_name, arguments)：根据工具名分发到 list_files、read_file 或 search_text。
 main()：识别 --tool 命令，调用 dispatch_tool，并打印 tool result。
@@ -1160,15 +1160,15 @@ tool schema 是给 GPT 看的，用来告诉 GPT 有哪些工具、工具用途�
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 TOOL_SCHEMAS：保存 list_files、read_file、search_text 的工具说明书。
 show_tool_schemas()：把 TOOL_SCHEMAS 打印成 JSON，方便学习和检查。
 main()：识别 --show-tools 命令并打印工具说明书。
@@ -1252,17 +1252,17 @@ Python 程序拿到这个结构后，再调用 dispatch_tool 执行工具。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
-myclaude/prototype/examples/tool-call-readme.json
-myclaude/prototype/examples/tool-call-search.json
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
+equation/prototype/examples/tool-call-readme.json
+equation/prototype/examples/tool-call-search.json
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 run_tool_call(tool_call)：执行一个 JSON 形式的 tool call。
 run_tool_call_file(path)：读取 tool call JSON 文件，再调用 run_tool_call。
 main()：识别 --tool-call-file 命令。
@@ -1335,15 +1335,15 @@ run_tool_call(tool_call) 最后还要调用 dispatch_tool(...)，因为真正调
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 build_tool_result(tool_call)：返回包含 tool_call 和 result 的字典。
 run_tool_result_file(path)：读取 tool call JSON 文件，执行工具，并输出结构化 tool result。
 main()：识别 --tool-result-file 命令。
@@ -1408,15 +1408,15 @@ result 字段里放的是执行工具后返回的结果。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 build_tool_history(tool_call)：把用户问题、tool call 和 tool result 组成 history。
 run_tool_history_file(path)：读取 tool call JSON 文件，并输出离线 history。
 main()：识别 --tool-history-file 命令。
@@ -1488,15 +1488,15 @@ tool 消息要放进 history，因为不放进去，GPT 就无法把“对话 ->
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 build_offline_final_answer(tool_result)：用 Python 模板模拟最终回答。
 build_offline_agent_history(tool_call)：把 final answer 也放进 history。
 run_offline_agent_file(path)：读取 tool call JSON，并输出离线 agent loop 示例。
@@ -1572,15 +1572,15 @@ Python 根据 LLM 返回的 tool call 执行工具。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 to_chat_tools()：把 TOOL_SCHEMAS 转成 Chat Completions tools 格式。
 parse_tool_call_arguments(raw_arguments)：解析 LLM 返回的工具参数 JSON。
 ask_gpt_with_tools(client, model, user_text)：把工具说明书发给 LLM，让 LLM 选择工具，Python 执行工具后再把 tool result 发回 LLM。
@@ -1668,16 +1668,16 @@ read_file 只是观察，write_file 会修改或创建文件。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
-myclaude/prototype/examples/tool-call-write-demo.json
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
+equation/prototype/examples/tool-call-write-demo.json
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 write_file(path, content)：写入 UTF-8 文本文件。
 TOOL_SCHEMAS：新增 write_file 工具说明书，要求 path 和 content。
 dispatch_tool(tool_name, arguments)：新增 write_file 分发。
@@ -1695,7 +1695,7 @@ python prototype\main.py --tool-call-file prototype\examples\tool-call-write-dem
 安全限制：
 
 ```text
-只能写入 myclaude/ 项目目录里的文件。
+只能写入 equation/ 项目目录里的文件。
 不能写入 .env。
 已有文件写入前会创建 .bak 备份。
 写入后会输出统一 diff，帮助查看变化。
@@ -1785,16 +1785,16 @@ run_command 是让 agent 能运行命令的工具。
 今天实践项目里已经有：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
-myclaude/prototype/examples/tool-call-run-command.json
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
+equation/prototype/examples/tool-call-run-command.json
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 TOOL_SCHEMAS：第 87 行附近，新增 run_command 工具说明书，要求 command 参数。
 split_command(command)：第 212 行附近，把命令字符串拆成参数列表。
 is_allowed_command(parts)：第 228 行附近，检查命令是否在白名单内。
@@ -1912,21 +1912,21 @@ agent loop 是把多个工具串起来：
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 今天新增的演示输出文件：
 
 ```text
-myclaude/prototype/examples/mini-agent-demo.txt
+equation/prototype/examples/mini-agent-demo.txt
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 add_tool_call(tool_calls, name, arguments)：第 503 行附近，向本次 agent 计划里加入一个工具调用。
 choose_mini_agent_tool_calls(task)：第 509 行附近，根据用户任务选择工具调用顺序。
 preview_text(text, max_chars=1200)：第 548 行附近，把太长的工具结果截断成预览。
@@ -2006,15 +2006,15 @@ final_answer 表示最后总结。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 SYSTEM_INSTRUCTIONS：第 16 行附近，提醒模型遇到项目文件、代码内容或运行状态问题时先调用工具。
 ask_gpt_with_tools_trace(client, model, user_text)：第 717 行附近，真实请求 LLM，并记录每一轮 tool call 和 tool result。
 run_agent_chat_trace(user_text)：第 806 行附近，读取环境变量、创建 API client，并运行 trace。
@@ -2106,16 +2106,16 @@ main.py 太大无法读取，是 read_file 的安全限制生效。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 .gitignore
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 SYSTEM_INSTRUCTIONS：第 16 行附近，新增“文件太大时改用 search_text 或 run_command”的提醒。
 ask_gpt_with_tools(client, model, user_text)：第 667 行附近，默认 max_steps 从 4 调整为 10。
 build_trace_max_steps_summary(trace)：第 718 行附近，到达最大轮数时，根据最后一次工具结果生成学习总结。
@@ -2125,7 +2125,7 @@ ask_gpt_with_tools_trace(client, model, user_text)：第 746 行附近，默认 
 额外安全处理：
 
 ```text
-发现工作区有未跟踪文件 myclaude/api.txt。
+发现工作区有未跟踪文件 equation/api.txt。
 没有读取该文件。
 已把 api.txt 加入 .gitignore，避免以后误提交 API key 或中转凭证。
 ```
@@ -2174,25 +2174,25 @@ $env:... 是临时环境变量。
 今天修改了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
-ENV_FILE：第 11 行附近，指定配置文件位置为 myclaude/.env。
+equation/prototype/main.py
+ENV_FILE：第 11 行附近，指定配置文件位置为 equation/.env。
 CONFIG_KEYS：第 15 行附近，列出需要检查的配置项。
 clean_env_value(value)：第 26 行附近，去掉 .env 里值两侧的引号。
-load_project_env()：第 33 行附近，读取 myclaude/.env，并写入 os.environ。
+load_project_env()：第 33 行附近，读取 equation/.env，并写入 os.environ。
 config_status()：第 66 行附近，输出配置状态，但不打印真实 API key。
 main()：第 1022 行附近，程序启动时先调用 load_project_env()。
 main()：第 1025 行附近，新增 --config-status 命令。
 ```
 
-现在可以在 `myclaude/.env` 里写：
+现在可以在 `equation/.env` 里写：
 
 ```text
 OPENAI_API_KEY=你的中转 key
@@ -2218,7 +2218,7 @@ python prototype\main.py --config-status
 
 ```text
 main.py 语法检查通过。
-当前还没有 myclaude/.env，所以 --config-status 显示 env_file_exists 为 false。
+当前还没有 equation/.env，所以 --config-status 显示 env_file_exists 为 false。
 输出只显示 OPENAI_API_KEY 是 set 或 missing，不会显示真实 key。
 ```
 
@@ -2234,7 +2234,7 @@ main.py 语法检查通过。
 下一步：
 
 ```text
-在 myclaude/.env 中保存中转 API 配置。
+在 equation/.env 中保存中转 API 配置。
 运行 python prototype\main.py --config-status。
 如果配置显示 set，再运行 --agent-chat-trace 继续真实 API 版 agent loop 学习。
 ```
@@ -2244,7 +2244,7 @@ main.py 语法检查通过。
 今天确认：
 
 ```text
-myclaude/.env 已经被程序读取。
+equation/.env 已经被程序读取。
 OPENAI_API_KEY、OPENAI_BASE_URL、OPENAI_API_STYLE 都显示 set。
 OPENAI_MODEL 显示 deepseek-v4-pro。
 ```
@@ -2287,15 +2287,15 @@ LLM 根据 exit code：0 得出语法检查通过的结论。
 今天修复了：
 
 ```text
-myclaude/prototype/main.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 MAX_SEARCH_RESULTS：第 13 行附近，限制 search_text 最多返回 80 条。
 SENSITIVE_FILE_NAMES：第 17 行附近，把 api.txt 作为敏感文件名。
 UNSAFE_COMMAND_TOKENS：第 18 行附近，列出不允许的 shell 连接和重定向符号。
@@ -2393,7 +2393,7 @@ replace_text(path, old_text, new_text)
 它的规则是：
 
 ```text
-只能修改 myclaude/ 项目目录里的文件。
+只能修改 equation/ 项目目录里的文件。
 不能修改 .env、api.txt 这类敏感文件。
 只支持大小限制内的 UTF-8 文本文件。
 old_text 不能为空，而且必须恰好匹配 1 次。
@@ -2404,23 +2404,23 @@ old_text 不能为空，而且必须恰好匹配 1 次。
 本节修改或新增：
 
 ```text
-myclaude/prototype/main.py
-myclaude/tests/test_replace_text.py
-myclaude/prototype/examples/replace-text-demo.txt
-myclaude/prototype/examples/tool-call-replace-text.json
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/tests/test_replace_text.py
+equation/prototype/examples/replace-text-demo.txt
+equation/prototype/examples/tool-call-replace-text.json
+equation/README.md
+equation/prototype/README.md
 ```
 
 具体代码位置：
 
 ```text
-TOOL_SCHEMAS 里的 replace_text：myclaude/prototype/main.py 第 149 行附近。
+TOOL_SCHEMAS 里的 replace_text：equation/prototype/main.py 第 149 行附近。
 replace_text(path, old_text, new_text)：第 303 行附近。
 dispatch_tool(...) 的 replace_text 分支：第 538 行附近。
 describe_tool_call(...) 的 replace_text 说明：第 742 行附近。
 --replace-text 命令行入口：第 1198 行附近。
-ReplaceTextTests：myclaude/tests/test_replace_text.py 第 9 行附近。
+ReplaceTextTests：equation/tests/test_replace_text.py 第 9 行附近。
 ```
 
 本节验证了：
@@ -2481,7 +2481,7 @@ run_id 区分一次完整用户任务，round 区分这次 agent loop 的第几�
 本节实现了：
 
 ```text
-日志位置：myclaude/logs/agent-events.jsonl
+日志位置：equation/logs/agent-events.jsonl
 日志格式：每个事件一行 JSONL
 事件类型：agent_started、llm_response、tool_call、tool_result、agent_finished、agent_error
 ```
@@ -2495,18 +2495,18 @@ run_id 区分一次完整用户任务，round 区分这次 agent loop 的第几�
 除 path 外的字符串工具参数只记录 redacted=true 和字符数。
 API 异常使用 safe_error_text 隐藏 OPENAI_API_KEY，并限制错误文本长度。
 日志写入失败时返回错误，但不会让 agent 主流程崩溃。
-myclaude/logs/ 已加入 myclaude/.gitignore。
+equation/logs/ 已加入 equation/.gitignore。
 ```
 
 具体代码位置：
 
 ```text
-agent_log_path()：myclaude/prototype/main.py 第 732 行附近。
+agent_log_path()：equation/prototype/main.py 第 732 行附近。
 sanitize_tool_arguments(arguments)：第 736 行附近。
 tool_result_status(result)：第 761 行附近。
 log_agent_event(...)：第 772 行附近。
 ask_gpt_with_tools_trace(...)：第 986 行附近，接入完整日志生命周期。
-AgentLoggingTests：myclaude/tests/test_agent_logging.py 第 42 行附近。
+AgentLoggingTests：equation/tests/test_agent_logging.py 第 42 行附近。
 ```
 
 本节验证了：
@@ -2518,7 +2518,7 @@ python -m py_compile prototype/main.py 通过。
 本节结构化日志代码可执行行覆盖率为 98.6%。
 正常完成、max_steps、agent_error、API Key 脱敏和日志写入失败分支都已测试。
 本地 course-demo 写入 4 行 JSONL，事件顺序正确且 run_id 一致。
-git check-ignore 确认 logs/agent-events.jsonl 被 myclaude/.gitignore 忽略。
+git check-ignore 确认 logs/agent-events.jsonl 被 equation/.gitignore 忽略。
 git diff --check 通过；只有 Windows LF/CRLF 提示，没有空白错误。
 ```
 
@@ -2594,12 +2594,12 @@ agent_error 和 run_agent_chat_trace 的错误 JSON 也会包含 recovery。
 具体代码位置：
 
 ```text
-classify_failure(result)：myclaude/prototype/main.py 第 772 行附近。
+classify_failure(result)：equation/prototype/main.py 第 772 行附近。
 tool_result 日志 recovery：第 1143 行附近。
 agent_error 日志 recovery：第 1183 行附近。
 API 错误 JSON recovery：第 1238 行附近。
 --classify-failure 命令行入口：第 1336 行附近。
-ErrorRecoveryTests：myclaude/tests/test_error_recovery.py 第 38 行附近。
+ErrorRecoveryTests：equation/tests/test_error_recovery.py 第 38 行附近。
 ```
 
 本节运行和验证：
@@ -2709,7 +2709,7 @@ JSONL 会记录 llm_retry_scheduled 和 llm_retry_exhausted。
 具体代码位置：
 
 ```text
-LLM_MAX_ATTEMPTS：myclaude/prototype/main.py 第 18 行附近。
+LLM_MAX_ATTEMPTS：equation/prototype/main.py 第 18 行附近。
 LLM_RETRY_BASE_DELAY_SECONDS：第 19 行附近。
 classify_failure(result)：第 775 行附近。
 call_with_retry(...)：第 866 行附近。
@@ -2717,7 +2717,7 @@ ask_gpt_with_tools(...) 接入：第 1044 行附近。
 真实 trace retry_policy：第 1130 行附近。
 ask_gpt_with_tools_trace(...) 接入：第 1151 行附近。
 普通聊天 API 接入：第 1364、1374 行附近。
-有限重试测试：myclaude/tests/test_limited_retry.py。
+有限重试测试：equation/tests/test_limited_retry.py。
 ```
 
 本节验证：
@@ -2739,10 +2739,10 @@ git diff --check 通过；只有 Windows LF/CRLF 提示。
 本节修改或新增：
 
 ```text
-myclaude/prototype/main.py
-myclaude/tests/test_limited_retry.py
-myclaude/README.md
-myclaude/prototype/README.md
+equation/prototype/main.py
+equation/tests/test_limited_retry.py
+equation/README.md
+equation/prototype/README.md
 ```
 
 下一步：
@@ -2875,7 +2875,7 @@ git diff --check 通过；只有 Windows LF/CRLF 提示。
 具体代码位置：
 
 ```text
-上下文常量：myclaude/prototype/main.py 第 20-22 行附近。
+上下文常量：equation/prototype/main.py 第 20-22 行附近。
 messages_char_count：第 1040 行附近。
 group_agent_rounds：第 1044 行附近。
 build_context_summary：第 1065 行附近。
@@ -2883,7 +2883,7 @@ compact_agent_messages：第 1108 行附近。
 普通 agent 请求前压缩：第 1163 行之后。
 trace context_policy/context_compactions：第 1250 行之后。
 trace 请求前压缩与 context_compacted 日志：第 1280 行之后。
-自动测试：myclaude/tests/test_context_compaction.py。
+自动测试：equation/tests/test_context_compaction.py。
 ```
 
 当前限制：
@@ -2911,7 +2911,7 @@ trace 请求前压缩与 context_compacted 日志：第 1280 行之后。
 新增 class/docs/next-learning-plan.md，作为新的当前学习路线。
 ROADMAP.md 保留第一季原始路线，并明确标记为已完成。
 course-outline.md 和 course-plan.md 标记为早期规划档案，避免阶段编号混淆。
-根 README、class/README 和 myclaude/README 更新为当前入口和状态。
+根 README、class/README 和 equation/README 更新为当前入口和状态。
 ```
 
 ### 当前项目能力结论

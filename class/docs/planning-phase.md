@@ -24,10 +24,10 @@
 
 ```text
 class/     放课程内容
-myclaude/  放实践项目代码
+equation/  放实践项目代码
 ```
 
-所以规划和学习路线写在 `class/`，真正的 Python 原型代码写在 `myclaude/`。
+所以规划和学习路线写在 `class/`，真正的 Python 原型代码写在 `equation/`。
 
 ## 1. 项目定位
 
@@ -36,7 +36,7 @@ myclaude/  放实践项目代码
 它的真实目标是：
 
 ```text
-通过做一个 mini code agent，学习 AI coding 工具的核心原理。
+通过做一个 Equation，学习 AI coding 工具的核心原理。
 ```
 
 最小版本只需要能做到：
@@ -82,7 +82,7 @@ VS Code 插件
 第一版原型叫：
 
 ```text
-Mini Code Agent
+Equation
 ```
 
 它最终包含 6 个能力：

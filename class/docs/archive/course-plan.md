@@ -19,7 +19,7 @@
 
 ```text
 class/     放课程内容、路线图、学习日志、提示词、求职材料
-myclaude/  放学习实践项目，也就是 mini Claude / mini Codex 原型代码
+equation/  放学习实践项目，也就是 mini Claude / mini Codex 原型代码
 ```
 
 因此，本文中提到的课程文件，例如：
@@ -40,12 +40,12 @@ prototype/hello.py
 requirements.txt
 ```
 
-都位于 `myclaude/` 下。
+都位于 `equation/` 下。
 
 如果你正在 `class/` 目录阅读文档，实践代码的相对路径通常是：
 
 ```text
-../myclaude/prototype/main.py
+../equation/prototype/main.py
 ```
 
 所有运行实践代码的命令，例如：
@@ -54,7 +54,7 @@ requirements.txt
 python prototype/main.py
 ```
 
-默认都在 `myclaude/` 目录执行。
+默认都在 `equation/` 目录执行。
 
 ## 1. 课程总目标
 

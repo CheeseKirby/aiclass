@@ -20,7 +20,7 @@ docs/course-plan.md
 实践代码放在：
 
 ```text
-../myclaude/
+../equation/
 ```
 
 ## 1. 学习者画像
@@ -63,7 +63,7 @@ Web UI
 
 ```text
 1. 能解释 AI coding agent 的核心原理。
-2. 能在 myclaude/ 中写出一个 mini Claude Code / mini Codex 原型。
+2. 能在 equation/ 中写出一个 mini Claude Code / mini Codex 原型。
 3. 能展示 GitHub、学习日志、项目文档、运行截图或演示。
 4. 能把项目写进简历，并回答面试追问。
 ```
@@ -265,7 +265,7 @@ for
 实践任务：
 
 ```text
-在 myclaude/prototype/ 中写一个 hello.py。
+在 equation/prototype/ 中写一个 hello.py。
 ```
 
 验收问题：
@@ -310,7 +310,7 @@ system / user / assistant
 实践任务：
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 ```
 
 验收问题：
@@ -392,7 +392,7 @@ Function Calling 是 GPT 自己执行函数吗？
 安全要求：
 
 ```text
-只能读取 myclaude/ 内的文本文件
+只能读取 equation/ 内的文本文件
 不能读取 .env
 不能读取太大的文件
 出错时返回清楚错误
@@ -510,7 +510,7 @@ diff
 安全要求：
 
 ```text
-只能写 myclaude/ 内的文件
+只能写 equation/ 内的文件
 写入前提醒风险
 必要时创建备份
 不能写 .env
@@ -754,7 +754,7 @@ demo 截图或录屏
 请按 class/docs/course-outline.md 带我学习下一阶段。
 我基础比较差，但理解能力强。
 请先解释专业名词和原理流程，再给我一个很小的实践任务。
-如果需要写代码，只修改 myclaude/。
+如果需要写代码，只修改 equation/。
 完成后帮我更新 class/notes/learning-log.md。
 ```
 
@@ -767,13 +767,13 @@ demo 截图或录屏
 
 目录约定：
 1. class/ 放课程内容、路线图、学习日志、提示词。
-2. myclaude/ 放实践项目代码。
+2. equation/ 放实践项目代码。
 
 请先阅读：
 1. class/docs/course-outline.md
 2. class/ROADMAP.md
 3. class/notes/learning-log.md
-4. myclaude/README.md
+4. equation/README.md
 
 然后判断我当前应该学习哪个阶段。
 
@@ -782,7 +782,7 @@ demo 截图或录屏
 1. 先解释本阶段专业名词。
 2. 再讲原理流程。
 3. 再给一个很小的实践任务。
-4. 如果需要写代码，只修改 myclaude/。
+4. 如果需要写代码，只修改 equation/。
 5. 完成后更新 class/notes/learning-log.md。
 6. 不要一次加入多个阶段的功能。
 ```
@@ -798,7 +798,7 @@ demo 截图或录屏
 如果你要进入代码实践，可以用这段：
 
 ```text
-请按 class/docs/course-outline.md 的当前阶段，在 myclaude/ 里实现最小实践任务。
+请按 class/docs/course-outline.md 的当前阶段，在 equation/ 里实现最小实践任务。
 写代码前先解释为什么需要这一步。
 写完后告诉我怎么运行、怎么观察结果、下一步学什么。
 ```
@@ -819,8 +819,8 @@ demo 截图或录屏
 | 阶段 | 名称 | 状态 | 主要产物 |
 | --- | --- | --- | --- |
 | 第 0 阶段 | 概念地图 | 未开始 | learning-log 中的概念解释 |
-| 第 1 阶段 | Python 和命令行补课 | 未开始 | myclaude/prototype/hello.py |
-| 第 2 阶段 | GPT API 最小聊天程序 | 学习中 | myclaude/prototype/main.py |
+| 第 1 阶段 | Python 和命令行补课 | 未开始 | equation/prototype/hello.py |
+| 第 2 阶段 | GPT API 最小聊天程序 | 学习中 | equation/prototype/main.py |
 | 第 3 阶段 | Tool Calling 概念 | 未开始 | 假工具调用 demo |
 | 第 4 阶段 | read_file 工具 | 未开始 | read_file(path) |
 | 第 5 阶段 | list_files 和 search_text | 未开始 | list_files() / search_text() |
@@ -976,7 +976,7 @@ class/README.md
 用途：
 
 ```text
-课程入口，说明 class 和 myclaude 的关系。
+课程入口，说明 class 和 equation 的关系。
 ```
 
 ```text
@@ -1042,7 +1042,7 @@ class/notes/learning-log.md
 ### 14.2 实践项目
 
 ```text
-myclaude/README.md
+equation/README.md
 ```
 
 用途：
@@ -1052,7 +1052,7 @@ myclaude/README.md
 ```
 
 ```text
-myclaude/requirements.txt
+equation/requirements.txt
 ```
 
 用途：
@@ -1062,7 +1062,7 @@ myclaude/requirements.txt
 ```
 
 ```text
-myclaude/prototype/main.py
+equation/prototype/main.py
 ```
 
 用途：
@@ -1076,7 +1076,7 @@ myclaude/prototype/main.py
 为了防止项目变乱，后续学习遵守这些红线：
 
 ```text
-不要把课程文档写到 myclaude/。
+不要把课程文档写到 equation/。
 不要把实践代码写到 class/。
 不要把 API key 写进代码。
 不要把 .env 提交到 GitHub。
@@ -1100,7 +1100,7 @@ myclaude/prototype/main.py
 1. GitHub 仓库：CheeseKirby/miniagent
 2. 课程文档：class/docs/
 3. 学习日志：class/notes/learning-log.md
-4. 实践项目：myclaude/
+4. 实践项目：equation/
 5. 安全设计说明：class/docs/safety-notes.md
 6. 面试问答：class/docs/interview-qa.md
 7. 简历项目描述：class/docs/resume-project.md

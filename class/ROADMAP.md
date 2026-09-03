@@ -1,18 +1,19 @@
-# 当前学习路线
+# Equation 开发路线
 
-> 更新日期：2026-07-17
+> 更新日期：2026-09-03
 
 ## 当前状态
 
 ```text
 [已完成] 第一季第 0–8 阶段
-[已完成] Mini Code Agent v1
+[已完成] Equation v1
 [已完成] 项目总复盘和下一阶段路线设计
-[当前] 第 9 阶段准备：模块化与工程基线
-[下一里程碑] 完成模块化 v2，并建立首批 Agent eval
+[已完成] 第 9 阶段：模块化 v2 与 10 个 Agent eval seed
+[当前] 第 10 阶段：Agent Eval 与数据闭环
+[下一里程碑] 建立 eval runner 和首份 baseline 报告
 ```
 
-第一季完整路线已归档到：
+第 0–8 阶段完整路线已归档到：
 
 ```text
 docs/archive/first-season-roadmap.md
@@ -22,30 +23,28 @@ docs/archive/first-season-roadmap.md
 
 ### 目标
 
-在不改变现有 CLI 行为的前提下，为单文件原型建立清晰的模块边界和回归基线。
+在隔离工作区中执行首批 eval seed，记录可重复的通过标准和 baseline。
 
 ### 准备任务
 
 ```text
-1. 冻结 Mini Code Agent v1 的外部行为。
-2. 整理现有 CLI 命令和预期输出。
-3. 画出 main.py 的函数依赖关系。
-4. 设计 config、tools、agent、context、logging、cli 模块。
-5. 建立首批 Agent eval 任务格式。
+[已完成] 将 55 个实现函数拆分到六个单向依赖模块。
+[已完成] 保留 v1 CLI 和导入兼容入口。
+[已完成] 建立 10 个 Agent eval seed 及格式校验。
+[下一步] 实现最小 eval runner，并生成 baseline 报告。
 ```
 
 ### 完成标准
 
 ```text
-现有 37 项测试继续通过。
-所有原有 CLI 命令保持可用。
-模块依赖方向有文档说明。
-重构过程没有降低安全边界。
-至少建立 10 个 Agent eval seed。
-学习日志记录设计取舍和验证结果。
+runner 能加载并校验全部 seed。
+每个任务在临时工作区执行，不修改仓库文件。
+离线评测不访问网络或真实密钥。
+输出机器可读结果和简短 baseline 汇总。
+全部现有回归测试继续通过。
 ```
 
-## 第二季阶段总览
+## 开发阶段总览
 
 | 阶段 | 核心主题 | 主要交付物 |
 |---|---|---|
@@ -71,14 +70,15 @@ docs/learning-plan.md
 先做好单 Agent，再判断是否需要多 Agent。
 先保持行为兼容，再逐步重构。
 高风险动作必须有确定性权限检查。
-每个阶段都要留下代码、测试、评测、文档和学习日志。
+每个阶段都要留下代码、测试、评测、文档和开发日志。
 ```
 
 ## 相关入口
 
 ```text
 docs/README.md                   文档总导航
-docs/learning-plan.md            第二季详细计划
-docs/project-retrospective.md    第一季项目复盘
-notes/learning-log.md             当前学习日志
+docs/learning-plan.md            详细开发计划
+docs/module-boundaries.md        v2 模块边界和迁移顺序
+docs/project-retrospective.md    第 0–8 阶段历史复盘
+notes/learning-log.md             当前开发日志
 ```

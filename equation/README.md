@@ -1,15 +1,15 @@
-# Mini Code Agent 实践项目
+# Equation 运行手册
 
-这是课程中从零实现的 Python 命令行 Coding Agent。课程和学习路线在 `../class/`。
+Equation 是一个使用 Python 构建的模块化命令行 Coding Agent。本手册说明其安装、配置、运行、安全边界与验证方式；开发路线和架构记录位于 `../class/`。
 
 ## 当前版本
 
 ```text
-版本：v1 教学原型
-状态：第一季第 0–8 阶段已完成
-测试：37 项自动测试通过
-下一阶段：模块化与 Agent Eval
-入口：prototype/main.py
+版本：Equation v2 核心运行时
+状态：第 9 阶段已完成
+测试：54 项自动测试通过
+下一阶段：Agent Eval runner 与 baseline
+兼容入口：prototype/main.py
 ```
 
 ## 已实现能力
@@ -20,7 +20,7 @@ list_files / read_file / search_text
 write_file / replace_text
 受限 run_command
 Tool schema、tool call、tool result 和工具分发
-离线 mini agent 和真实 LLM agent loop
+Equation 离线模式和真实 LLM agent loop
 结构化 JSONL 日志
 错误分类和恢复建议
 LLM API 有限重试
@@ -30,15 +30,20 @@ Agent 上下文压缩
 ## 项目结构
 
 ```text
-myclaude/
+equation/
 ├─ README.md                  唯一运行手册
-├─ AGENTS.md                  实践项目规则
+├─ AGENTS.md                  产品开发规则
 ├─ requirements.txt
 ├─ prototype/
-│  ├─ main.py                 当前 v1 原型
-│  ├─ hello.py                Python 入门练习
-│  ├─ README.md               原型代码地图
+│  ├─ config.py               配置与客户端
+│  ├─ tools.py                项目工具与工具协议
+│  ├─ agent_logging.py        日志、状态与恢复分类
+│  ├─ context.py              上下文压缩
+│  ├─ agent.py                Agent loop
+│  ├─ cli.py                  命令行界面
+│  ├─ main.py                 v1 兼容入口
 │  └─ examples/               工具调用和文件操作示例
+├─ evals/seed_tasks.jsonl     首批 10 个 eval seed
 └─ tests/                     自动测试
 ```
 
@@ -52,7 +57,7 @@ python -m pip install -r requirements.txt
 
 ## API 配置
 
-推荐在 `myclaude/.env` 中配置：
+推荐在 `equation/.env` 中配置：
 
 ```text
 OPENAI_API_KEY=你的 API key
@@ -105,11 +110,10 @@ python prototype\main.py --replace-text prototype\examples\replace-text-demo.txt
 ```powershell
 python prototype\main.py --run-command "python --version"
 python prototype\main.py --run-command "python -m py_compile prototype\main.py"
-python prototype\main.py --run-command "pytest -q"
 python prototype\main.py --run-command "git diff"
 ```
 
-### 工具协议练习
+### 工具协议
 
 ```powershell
 python prototype\main.py --show-tools
@@ -160,7 +164,7 @@ stop     权限、安全或未知错误，应停止
 ## 安全边界
 
 ```text
-文件操作只能位于 myclaude/ 项目目录内。
+文件操作只能位于 equation/ 项目目录内。
 .env 和 api.txt 等敏感文件不可读写。
 大文件会被拒绝。
 写入已有文件前创建 .bak 备份。
@@ -199,14 +203,14 @@ LLM 请求只对适合重试的临时错误进行有限重试；文件写入和�
 ## 验证
 
 ```powershell
-python -m pytest -q
-python -m py_compile prototype\main.py
+python -m unittest discover -s tests -v
+python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py
 ```
 
 当前基线：
 
 ```text
-37 passed
+54 tests passed
 ```
 
 ## 常见问题
@@ -238,7 +242,7 @@ OPENAI_API_STYLE 是否需要改为 chat
 
 不要把真实 API key、Authorization header 或完整敏感请求日志发到聊天窗口。
 
-## 课程入口
+## 开发资料
 
 ```text
 ../class/ROADMAP.md

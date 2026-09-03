@@ -1,16 +1,18 @@
-# 课程文档导航
+# Equation 开发文档导航
 
-这个目录分成“当前文档”和“历史归档”。正常继续学习时只需要看当前文档。
+这个目录分成“当前文档”和“历史归档”。继续开发 Equation 时优先查看当前文档。
 
 ## 当前文档
 
 | 文件 | 什么时候看 |
 |---|---|
-| `../ROADMAP.md` | 每次继续学习时先看，确认当前里程碑 |
+| `../ROADMAP.md` | 每次继续开发时先看，确认当前里程碑 |
 | `learning-plan.md` | 需要了解第 9–16 阶段完整路线时看 |
-| `project-retrospective.md` | 回顾第一季成果、架构和能力差距时看 |
-| `planning-phase.md` | 需要复习 Agent 最初原理时看 |
-| `../notes/learning-log.md` | 查看当前状态或记录本次学习时看 |
+| `cli-regression-baseline.md` | 查看 Equation v1 CLI 的兼容边界和验证方式 |
+| `module-boundaries.md` | 查看 v2 模块职责、依赖方向和迁移顺序 |
+| `project-retrospective.md` | 查看第 0–8 阶段历史快照时看，不作为当前状态依据 |
+| `planning-phase.md` | 需要回顾 Agent 初始设计原理时看 |
+| `../notes/learning-log.md` | 查看当前状态或记录本次开发时看 |
 | `../prompts/codex-prompts.md` | 需要提示词模板时看 |
 
 ## 历史归档
@@ -26,21 +28,22 @@
 
 ## 推荐阅读路径
 
-### 继续当前学习
+### 继续当前开发
 
 ```text
 ../ROADMAP.md
 -> learning-plan.md 的当前阶段
+-> module-boundaries.md
 -> ../notes/learning-log.md
--> ../../myclaude/README.md
+-> ../../equation/README.md
 ```
 
 ### 快速了解项目
 
 ```text
 project-retrospective.md
--> ../../myclaude/README.md
--> ../../myclaude/prototype/main.py
+-> ../../equation/README.md
+-> ../../equation/prototype/README.md
 ```
 
 ### 回顾第一季
@@ -55,7 +58,7 @@ archive/first-season-roadmap.md
 ```text
 权威当前状态只写在 `../ROADMAP.md` 和 `../notes/learning-log.md`。
 详细未来路线只写在 `learning-plan.md`。
-实践运行命令只写在 `../../myclaude/README.md`。
-`../../myclaude/prototype/README.md` 只解释代码目录，不重复运行手册。
-完成的长篇阶段资料移入 archive/，不删除历史。
+实践运行命令只写在 `../../equation/README.md`。
+`../../equation/prototype/README.md` 只解释代码目录，不重复运行手册。
+完成的长篇阶段资料移入 archive/，不删除历史。历史快照中的旧指标不得作为当前状态引用。
 ```

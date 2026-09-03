@@ -17,16 +17,16 @@ class/
 实践项目代码放在：
 
 ```text
-myclaude/
+equation/
 ```
 
 所以本路线里提到的代码产物，例如 `prototype/main.py`，实际路径是：
 
 ```text
-../myclaude/prototype/main.py
+../equation/prototype/main.py
 ```
 
-所有 `python prototype/...` 命令默认都在 `myclaude/` 目录运行。
+所有 `python prototype/...` 命令默认都在 `equation/` 目录运行。
 
 学习日志仍然记录在：
 
@@ -77,7 +77,7 @@ GPT、工具调用、文件操作、命令执行、agent loop 分别是什么。
 本阶段产物：
 
 ```text
-../myclaude/prototype/main.py
+../equation/prototype/main.py
 ```
 
 它暂时只会聊天，不会读文件。

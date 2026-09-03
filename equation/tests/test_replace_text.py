@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from prototype import main
+from prototype import config, main
 
 
 class ReplaceTextTests(unittest.TestCase):
@@ -12,7 +12,9 @@ class ReplaceTextTests(unittest.TestCase):
         self.base_dir = Path(self.temp_dir.name)
         self.project_root = self.base_dir / "project"
         self.project_root.mkdir()
-        self.project_root_patch = patch.object(main, "PROJECT_ROOT", self.project_root)
+        self.project_root_patch = patch.object(
+            config, "PROJECT_ROOT", self.project_root
+        )
         self.project_root_patch.start()
 
     def tearDown(self):
@@ -32,7 +34,9 @@ class ReplaceTextTests(unittest.TestCase):
 
         self.assertIn("替换成功", result)
         self.assertIn("匹配次数：1", result)
-        self.assertEqual(file_path.read_text(encoding="utf-8"), "第一行\n新内容\n最后一行\n")
+        self.assertEqual(
+            file_path.read_text(encoding="utf-8"), "第一行\n新内容\n最后一行\n"
+        )
         self.assertEqual(
             file_path.with_suffix(".txt.bak").read_text(encoding="utf-8"),
             "第一行\n旧内容\n最后一行\n",
@@ -83,7 +87,9 @@ class ReplaceTextTests(unittest.TestCase):
         self.assertIn("这不是文件", directory_result)
 
     def test_rejects_file_larger_than_limit(self):
-        file_path = self.write_project_file("large.txt", "a" * (main.MAX_FILE_BYTES + 1))
+        file_path = self.write_project_file(
+            "large.txt", "a" * (main.MAX_FILE_BYTES + 1)
+        )
 
         result = main.replace_text("large.txt", "a", "b")
 

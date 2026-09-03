@@ -60,7 +60,7 @@
 ## 让 Codex 做 code review
 
 ```text
-请 review 当前 mini code agent。
+请 review 当前 Equation。
 重点看：
 1. 是否有安全风险。
 2. 文件读写是否可能越界。
@@ -94,7 +94,7 @@
 好任务：
 
 ```text
-请帮我实现 mini code agent 的 read_file 工具。
+请帮我实现 Equation 的 read_file 工具。
 要求只能读取当前项目目录里的文本文件。
 先解释为什么 GPT 需要工具才能读文件，再写代码，最后给我一个测试例子。
 ```

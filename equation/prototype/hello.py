@@ -1,5 +1,5 @@
 def build_greeting(name):
-    return f"你好，{name}！欢迎开始学习 mini code agent。"
+    return f"你好，{name}！欢迎开始学习 Equation。"
 
 
 def main():
