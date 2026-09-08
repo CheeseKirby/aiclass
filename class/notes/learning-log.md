@@ -7,12 +7,11 @@
 ## 当前状态
 
 ```text
-第一季第 0–8 阶段：已完成
-当前版本：Equation v2 模块化原型
-测试：84 项，本机 83 通过、1 项链接权限相关跳过；14/14 离线 eval 通过
-已完成阶段：第 10 阶段：Agent Eval 与数据闭环
-当前阶段：第 11 阶段：推理策略与受控编码闭环（11.0 已完成）
-下一里程碑：11.1 推理策略与统一预算
+早期阶段（第 0–8 阶段）：已完成；第 9–13 阶段：受控首版完成
+当前版本：Equation 0.3.0
+测试：217 项，本机 216 通过、1 项 Windows 符号链接权限相关跳过；14/14 离线 eval 通过
+已完成阶段：第 9–13 阶段（模块化、离线评测、受控编码闭环、分层记忆与检索、外部工具与本地交付）
+当前里程碑：第 13 阶段受控首版已完成并推送远端；第 14–16 阶段（真实模型实验）可选，未开始
 ```
 
 ## 记录模板
@@ -20,7 +19,7 @@
 ```markdown
 ## 日期：主题
 
-### 学到了什么
+### 结论
 
 ### 做了什么
 
@@ -334,3 +333,19 @@ baseline 只记录离线可测指标，不虚构 token、API 成本或模型延�
 
 - 用户对既有桌面前端方向不满意，要求删除所有前端设计与配套的工作区/GUI 文件。已移除 `equation/web/`（界面、字体、前端测试）、`prototype/gui.py` 与其 `equation gui` 子命令、`tests/test_gui.py`、`memory.py` 的 `list_tasks`/`list_notes`，并同步还原模块边界文档、边界测试与产品 README 中的相关描述。
 - 保留 Equation 原有 Coding Agent 核心与既有未提交的 0.3.0 成果；未访问真实密钥、未运行真实模型、未更改远端，未暂存/提交/推送。前端将作为后续独立工作重新设计，不再在此阶段铺设占位界面。
+
+## 2026-09-08：说明文档一致性整理
+
+- 本次只调整文档，不改动产品代码：全局去掉“远端仓库为 beru”的过时说法，改为实际推送目标 `https://github.com/CheeseKirby/Equation.git`（根 `AGENTS.md`）。
+- 更新 `equation/prototype/README.md` 代码地图：模块表、依赖方向与测试清单同步到当前 0.3.0（不再只列旧 v2 的 9 个模块），并指向模块边界与运行手册作为权威来源，避免重复。
+- 把 `class/README.md` 状态更新为 0.3.0，并精简为“状态 + 文档入口”，与 `class/docs/README.md` 导航职责分开，减少重复。
+- 修正模块边界、离线评测基线中遗留的“65 项单元测试/六职责模块”旧口径；`engineering-plan.md` 的“当前已落地”更新到第 9–13 阶段；`ROADMAP.md` 里程碑总览补齐第 0–11 阶段并标注已推送远端；根 README 增加“文档导航”表。
+- 一致性复测：217 项单元测试通过（1 项 Windows 符号链接权限跳过）、`git diff --check` 干净、模块边界自动检查通过；未改变产品代码、未运行真实模型、未暂存/提交/推送。
+
+## 2026-09-08：移除文档中的教学内容并重构文档结构
+
+- 按用户要求，文档不再提及教学/课程/学习/求职/职业发展等表述：总览（根 `README.md`、`AGENTS.md`、`class/README.md`、`class/ROADMAP.md`、`class/docs/README.md`、`equation/prototype/README.md`）统一改为产品化措辞。
+- `class/docs/learning-plan.md` 更名并改写为 `class/docs/engineering-plan.md`，只保留产品定位取舍、Agent 设计原则、评测与增量开发方法，删除岗位/求职/学习/投入比例等教学向内容；同步更新 `ROADMAP.md`、`class/README.md`、`class/docs/README.md`、`equation/README.md` 中的引用。
+- 删除纯教学向文档 `class/docs/planning-phase.md`、`class/prompts/codex-prompts.md`，及早期回顾 `class/docs/project-retrospective.md`（历史信息仍保留在 `archive/` 与旧日志中）。
+- 开发日志顶部“当前状态”与记录模板改为中立表述；归档目录保留为历史资料，仅作复盘，不作为当前路线入口。
+- 未改动产品代码；一致性复测：217 项单元测试通过（1 项 Windows 符号链接权限跳过）、`git diff --check` 干净。本次文档整理暂未提交。

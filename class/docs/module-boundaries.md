@@ -1,7 +1,7 @@
 # Equation 模块边界与核心模式设计
 
 > 更新日期：2026-09-07
-> v2 模块拆分：已完成，基线 65 项单元测试。
+> v2 模块拆分：已完成；当前基线为 217 项单元测试（本机 216 通过、1 项符号链接权限相关跳过）。
 > 核心模式设计已确认；第 11–13 阶段受控首版已实现；通用脚本隔离和公网多租户不在本版范围。
 
 本设计用于把 `equation/prototype/main.py` 的 55 个顶层函数逐步拆分，同时保持 [Equation v1 CLI 回归基线](cli-regression-baseline.md) 不变。
@@ -97,7 +97,7 @@ flowchart TD
 
 ## 实施结果
 
-- 55 个实现函数已迁移到六个职责模块，`main.py` 不再定义实现函数。
+- 实现函数已迁移到职责模块（config/tools/agent_logging/context/inference/verification/agent/memory/runtime/mcp/service/app/cli），`main.py` 不再定义实现函数。
 - 模块依赖和配置唯一所有权由 `tests/test_module_boundaries.py` 自动检查。
 - v1 CLI 回归测试继续通过；14 个离线 eval case 位于 `equation/evals/seed_tasks.jsonl`。
 

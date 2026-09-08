@@ -1,6 +1,6 @@
 # Equation
 
-Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标是实现一套完整、可评测、可扩展并可部署的 Agent 系统，而不是停留在教学 Demo 或一次性脚本。
+Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标是实现一套完整、可评测、可扩展并可部署的 Agent 系统，而不是停留在一次性演示脚本。
 
 ## 当前状态
 
@@ -8,7 +8,7 @@ Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标�
 版本：Equation 0.3.0
 核心运行时：已完成
 模块化：已完成
-自动测试：217 项；本机 216 通过、1 项链接权限相关跳过（2026-09-07）
+自动测试：217 项；本机 216 通过、1 项链接权限相关跳过（2026-09-08）
 离线 eval：14/14 通过
 当前里程碑：第 11–13 阶段受控首版完成；可安装、可恢复的本地 Agent
 ```
@@ -69,7 +69,7 @@ python -B -c "import ast; from pathlib import Path; [ast.parse(p.read_text(encod
 当前基线：
 
 ```text
-217 tests: 216 passed, 1 skipped locally (Windows symlink privilege; 2026-09-07)
+217 tests: 216 passed, 1 skipped locally (Windows symlink privilege; 2026-09-08)
 14/14 offline eval cases passed
 ```
 
@@ -86,15 +86,17 @@ Agent Eval 与数据闭环    已完成
 外部工具与完整交付       首版完成（第 13 阶段，本地可信宿主边界）
 ```
 
-路线和架构记录：
+## 文档导航
 
-```text
-class/ROADMAP.md
-class/docs/module-boundaries.md
-class/docs/cli-regression-baseline.md
-class/docs/eval-baseline.md
-class/notes/learning-log.md
-```
+| 文档 | 用途 |
+|---|---|
+| [运行手册](equation/README.md) | 唯一安装、运行、任务/记忆/MCP 与服务操作入口 |
+| [开发路线](class/ROADMAP.md) | 当前阶段、里程碑与完成标准 |
+| [模块边界](class/docs/module-boundaries.md) | 模块职责、依赖方向与核心模式设计 |
+| [离线评测基线](class/docs/eval-baseline.md) | eval 契约、结果与复现 |
+| [v1 CLI 兼容基线](class/docs/cli-regression-baseline.md) | 旧命令行行为的保护边界 |
+| [开发日志](class/notes/learning-log.md) | 阶段执行记录与下一步 |
+| [文档导航](class/docs/README.md) | `class/` 全部文档的阅读路径与维护规则 |
 
 ## 安全原则
 

@@ -7,7 +7,7 @@ Equation 是一个使用 Python 构建的模块化命令行 Coding Agent。本�
 ```text
 版本：Equation 0.3.0（第 13 阶段受控首版）
 状态：第 11–13 阶段首版完成；保留明确的执行和部署边界
-测试：217 项；本机 216 通过、1 项链接权限相关跳过（2026-09-07）
+测试：217 项；本机 216 通过、1 项链接权限相关跳过（2026-09-08）
 离线 eval：14/14 通过
 当前成果：推理、分层记忆、安全恢复、项目检索、MCP stdio、本地鉴权服务和可安装交付
 兼容入口：prototype/main.py
@@ -416,7 +416,7 @@ python -B -c "import ast; from pathlib import Path; files=[p for d in ('prototyp
 当前基线：
 
 ```text
-217 tests: 216 passed, 1 skipped locally (Windows symlink privilege; 2026-09-07)
+217 tests: 216 passed, 1 skipped locally (Windows symlink privilege; 2026-09-08)
 14/14 offline eval cases passed
 33 Python files parsed; Black passed
 0.3.0 wheel installed offline in a fresh venv; doctor/create/import smoke passed
@@ -455,8 +455,7 @@ OPENAI_API_STYLE 是否需要改为 chat
 
 ```text
 ../class/ROADMAP.md
-../class/docs/learning-plan.md
-../class/docs/project-retrospective.md
+../class/docs/engineering-plan.md
 ../class/docs/eval-baseline.md
 ../class/notes/learning-log.md
 ```

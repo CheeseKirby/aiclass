@@ -23,7 +23,7 @@
 Agent case：4/4
 安全 case：3/3
 通过率：100%
-单元测试：65 项通过
+单元测试：217 项（本机 216 通过、1 项 Windows 符号链接权限相关跳过）
 ```
 
 机器可读记录：`../../equation/evals/baselines/offline-v1.json`。其中保存每个 case 的实际工具顺序、结果、恢复分类、耗时和失败原因。
