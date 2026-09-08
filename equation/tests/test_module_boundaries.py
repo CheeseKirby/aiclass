@@ -25,13 +25,32 @@ class ModuleBoundaryTests(unittest.TestCase):
     def test_internal_dependencies_match_the_documented_dag(self):
         expected = {
             "config.py": set(),
+            "hello.py": set(),
             "tools.py": {"config"},
             "agent_logging.py": {"config", "tools"},
             "context.py": {"agent_logging", "config", "tools"},
-            "agent.py": {"agent_logging", "config", "context", "tools"},
+            "agent.py": {
+                "agent_logging",
+                "config",
+                "context",
+                "inference",
+                "tools",
+                "verification",
+            },
+            "memory.py": {"config", "tools"},
+            "runtime.py": {"agent", "config", "inference", "memory", "tools"},
+            "mcp.py": {"config", "tools"},
+            "service.py": {"runtime"},
+            "app.py": {"config", "mcp", "runtime", "service", "tools"},
+            "inference.py": {"config"},
+            "verification.py": {"tools"},
             "cli.py": {"agent", "agent_logging", "config", "tools"},
         }
 
+        self.assertEqual(
+            set(expected),
+            {p.name for p in PROTOTYPE_ROOT.glob("*.py")} - {"main.py", "__init__.py"},
+        )
         for filename, expected_imports in expected.items():
             with self.subTest(module=filename):
                 tree = ast.parse(
@@ -62,9 +81,11 @@ class ModuleBoundaryTests(unittest.TestCase):
             "IGNORED_DIRS",
             "CONFIG_KEYS",
             "AGENT_NAME",
+            "VERSION",
             "SENSITIVE_FILE_NAMES",
             "UNSAFE_COMMAND_TOKENS",
             "SYSTEM_INSTRUCTIONS",
+            "INFERENCE_PROFILES",
         }
 
         for path in PROTOTYPE_ROOT.glob("*.py"):
@@ -80,18 +101,32 @@ class ModuleBoundaryTests(unittest.TestCase):
             }
             self.assertFalse(constant_names & assigned, path.name)
 
-    def test_all_55_implementation_functions_live_outside_main(self):
+    def test_legacy_facade_functions_keep_unique_owners(self):
         module_names = ["config", "tools", "agent_logging", "context", "agent", "cli"]
-        function_count = 0
+        implementations = {}
         for module_name in module_names:
             tree = ast.parse(
                 (PROTOTYPE_ROOT / f"{module_name}.py").read_text(encoding="utf-8")
             )
-            function_count += sum(
-                isinstance(node, ast.FunctionDef) for node in tree.body
-            )
+            module = getattr(main, module_name)
+            for node in tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    self.assertNotIn(node.name, implementations)
+                    implementations[node.name] = getattr(module, node.name)
 
-        self.assertEqual(function_count, 55)
+        # Freeze the legacy facade, not the number of internal helpers. New
+        # implementation functions must not require changing a magic total.
+        facade = {
+            name: value
+            for name, value in vars(main).items()
+            if callable(value)
+            and getattr(value, "__module__", "")
+            in {f"prototype.{name}" for name in module_names}
+        }
+        self.assertEqual(len(facade), 55)
+        for name, function in facade.items():
+            self.assertIn(name, implementations)
+            self.assertIs(function, implementations[name], name)
 
 
 if __name__ == "__main__":

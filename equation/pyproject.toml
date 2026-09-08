@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equation-agent"
+dynamic = ["version"]
+description = "A bounded, recoverable local Coding Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+online = ["openai>=1.0,<3"]
+
+[project.scripts]
+equation = "prototype.app:main"
+
+[tool.setuptools.packages.find]
+include = ["prototype"]
+[tool.setuptools.dynamic]
+version = {attr = "prototype.config.VERSION"}

@@ -7,9 +7,9 @@
 | 文件 | 什么时候看 |
 |---|---|
 | `../ROADMAP.md` | 每次继续开发时先看，确认当前里程碑 |
-| `learning-plan.md` | 需要了解第 9–16 阶段完整路线时看 |
+| `learning-plan.md` | 查看产品推进原则、评测方法和早期调研背景 |
 | `cli-regression-baseline.md` | 查看 Equation v1 CLI 的兼容边界和验证方式 |
-| `module-boundaries.md` | 查看 v2 模块职责、依赖方向和迁移顺序 |
+| `module-boundaries.md` | 查看模块依赖、推理/记忆/工具首版边界与后续扩展 |
 | `eval-baseline.md` | 查看第 10 阶段离线评测契约和结果 |
 | `project-retrospective.md` | 查看第 0–8 阶段历史快照时看，不作为当前状态依据 |
 | `planning-phase.md` | 需要回顾 Agent 初始设计原理时看 |

@@ -19,10 +19,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install formatter
-        run: python -m pip install black==24.8.0
+        run: python -m pip install black==24.8.0 "setuptools>=68" wheel
       - name: Check formatting
         run: python -m black --check prototype tests evals
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run offline eval
         run: python -m evals.runner --output evals/results/ci.json
+      - name: Build and install the offline package
+        run: |
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/equation-wheel" .
+          python -m venv "$RUNNER_TEMP/equation-smoke"
+          "$RUNNER_TEMP/equation-smoke/bin/python" -m pip install --no-index --no-deps --find-links "$RUNNER_TEMP/equation-wheel" equation-agent
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/equation-smoke/bin/equation" doctor

@@ -5,12 +5,12 @@ Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标�
 ## 当前状态
 
 ```text
-版本：Equation v2
+版本：Equation 0.3.0
 核心运行时：已完成
 模块化：已完成
-自动测试：65 项通过
+自动测试：217 项；本机 216 通过、1 项链接权限相关跳过（2026-09-07）
 离线 eval：14/14 通过
-当前里程碑：第 11 阶段 RAG 与信息检索
+当前里程碑：第 11–13 阶段受控首版完成；可安装、可恢复的本地 Agent
 ```
 
 ## 核心能力
@@ -27,25 +27,14 @@ Equation 是一个使用 Python 构建的模块化 Coding Agent。项目目标�
 - 完整轮次上下文压缩
 - CLI 兼容入口和离线确定性验证模式
 - 隔离工作区 eval runner、严格 seed 契约和 JSON baseline
+- 三档推理策略、持久任务预算、独立工作副本与中断恢复
+- 分层记忆、带来源的项目检索、受控 MCP stdio 接入与鉴权本地服务
 
 ## 架构
 
-```text
-CLI
- └─ Agent loop
-     ├─ Context management
-     ├─ Agent logging and recovery
-     └─ Tools
-         └─ Configuration and security limits
-```
+新入口由 `app` 组织本地服务、持久任务运行时和 MCP 接入；任务运行时复用 Agent loop、推理预算、记忆和原生工具。模块保持单向依赖，配置集中管理，`prototype/main.py` 继续作为旧 CLI 的兼容入口。
 
-实现保持单向依赖：
-
-```text
-cli -> agent -> context -> agent_logging -> tools -> config
-```
-
-部分上层模块会直接使用更底层模块，但底层模块不会反向依赖上层。`prototype/main.py` 仅作为 v1 兼容入口。
+完整依赖关系和安全边界见 [模块说明](class/docs/module-boundaries.md)。
 
 ## 仓库结构
 
@@ -57,49 +46,14 @@ README.md                    项目总览
 
 ## 快速开始
 
-```powershell
-cd equation
-python -m pip install -r requirements.txt
-python prototype\main.py --config-status
-python prototype\main.py --show-tools
-```
-
-配置 `equation/.env`：
-
-```text
-OPENAI_API_KEY=你的 API key
-OPENAI_MODEL=你的模型名
-OPENAI_API_STYLE=responses
-```
-
-如果使用兼容服务，可额外设置：
-
-```text
-OPENAI_BASE_URL=https://你的接口地址/v1
-OPENAI_API_STYLE=chat
-```
-
-## 运行 Equation
-
-普通聊天：
+需要 Python 3.11 或更高版本。在仓库根目录执行：
 
 ```powershell
-python prototype\main.py
+python -m pip install ./equation
+equation doctor
 ```
 
-Agent 工具循环：
-
-```powershell
-python prototype\main.py --agent-chat "检查项目结构并说明主要模块"
-```
-
-显示执行轨迹：
-
-```powershell
-python prototype\main.py --agent-chat-trace "检查 prototype/agent.py 是否存在明显问题"
-```
-
-完整 CLI 和安全说明见 `equation/README.md`。
+`doctor` 不调用模型，也不需要密钥。在线运行需要额外安装在线依赖并配置进程环境；新入口不读取项目 `.env`。安装包、任务创建与恢复、记忆、MCP、本地服务和旧 CLI 的使用方式统一见 [运行手册](equation/README.md)。
 
 ## 验证
 
@@ -109,27 +63,27 @@ python prototype\main.py --agent-chat-trace "检查 prototype/agent.py 是否存
 python -m black --check prototype tests evals
 python -m unittest discover -s tests -v
 python -m evals.runner
-python -m py_compile prototype\__init__.py prototype\config.py prototype\tools.py prototype\agent_logging.py prototype\context.py prototype\agent.py prototype\cli.py prototype\main.py prototype\hello.py evals\__init__.py evals\runner.py
+python -B -c "import ast; from pathlib import Path; [ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p)) for d in ('prototype', 'tests', 'evals') for p in Path(d).rglob('*.py')]"
 ```
 
 当前基线：
 
 ```text
-65 tests passed
+217 tests: 216 passed, 1 skipped locally (Windows symlink privilege; 2026-09-07)
 14/14 offline eval cases passed
 ```
 
 ## 开发路线
 
-Equation 将按以下顺序推进为完整 Agent 项目：
+Equation 采用“薄运行时、强任务能力”，优先完成编码任务闭环，不先建设通用平台。具体任务与验收以 `class/ROADMAP.md` 为准：
 
 ```text
 核心 Agent runtime       已完成
 模块化与回归基线         已完成
 Agent Eval 与数据闭环    已完成
-RAG 与信息检索           当前阶段
-MCP、状态与持久执行      计划中
-API、Docker 与可观测性   计划中
+推理策略与受控编码闭环   首版完成（11.0–11.2，离线受控夹具）
+记忆管理与项目检索       首版完成（第 12 阶段）
+外部工具与完整交付       首版完成（第 13 阶段，本地可信宿主边界）
 ```
 
 路线和架构记录：
@@ -144,10 +98,10 @@ class/notes/learning-log.md
 
 ## 安全原则
 
-- 文件操作只能位于 Equation 项目目录内。
+- 文件操作只能位于当前任务的授权工作目录内；新入口默认使用独立副本，不自动覆盖源项目。
 - `.env`、`api.txt` 等敏感文件不可通过 Agent 工具读取或修改。
 - 写入已有文件前创建备份。
 - `replace_text` 必须唯一匹配。
-- 命令执行使用白名单、无 shell 模式和超时限制。
+- 命令工具仅提供版本查询和单文件语法检查；具体限制见 `equation/README.md`，不视为系统级沙箱。
 - 未知错误默认停止，不盲目重试有副作用操作。
 - 不提交 API key、运行日志、缓存或备份文件。

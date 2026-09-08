@@ -145,7 +145,10 @@ class LimitedRetryTests(unittest.TestCase):
             )
 
         records = self.read_log_records()
-        self.assertEqual(trace["final_answer"], "重试后成功")
+        self.assertEqual(
+            trace["final_answer"],
+            "重试后成功\n未配置独立验收，以上为模型答复，任务尚未验收。",
+        )
         self.assertEqual(
             trace["retry_policy"],
             {

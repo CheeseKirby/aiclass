@@ -176,7 +176,9 @@ class ContextCompactionTests(unittest.TestCase):
 
         with patch.object(config, "CONTEXT_MAX_CHARS", 1_200):
             with patch.object(
-                tools, "dispatch_tool", return_value="R" * 5_000 + "RESULT-END"
+                tools,
+                "execute_tool",
+                return_value=tools.ToolResult("R" * 5_000 + "RESULT-END"),
             ):
                 trace = json.loads(
                     main.ask_gpt_with_tools_trace(client, "test-model", "任务")
@@ -188,7 +190,10 @@ class ContextCompactionTests(unittest.TestCase):
             record for record in records if record["event"] == "context_compacted"
         )
 
-        self.assertEqual(trace["final_answer"], "已经根据压缩上下文完成")
+        self.assertEqual(
+            trace["final_answer"],
+            "已经根据压缩上下文完成\n未配置独立验收，以上为模型答复，任务尚未验收。",
+        )
         self.assertEqual(len(trace["context_compactions"]), 1)
         self.assertEqual(trace["context_compactions"][0]["round"], 2)
         self.assertLessEqual(main.messages_char_count(second_request_messages), 1_200)
